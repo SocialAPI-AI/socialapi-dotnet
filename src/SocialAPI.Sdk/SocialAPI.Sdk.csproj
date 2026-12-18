@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;netstandard2.0</TargetFrameworks>
+    <RootNamespace>SocialApi</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>SocialAPI.Sdk</PackageId>
+    <Version>0.0.0-dev</Version> <!-- release.yml passes the real version to dotnet pack -->
+    <Authors>SocialAPI</Authors>
+    <Description>Official .NET client for the SocialAPI REST API.</Description>
+    <PackageTags>socialapi;social-media;api;sdk</PackageTags>
+    <PackageProjectUrl>https://social-api.ai</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/SocialAPI-AI/socialapi-dotnet</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <!-- The package is built before its sources are committed, so a source link would miss them. -->
+    <EmbedAllSources>true</EmbedAllSources>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Kiota.Bundle" Version="2.2.0" />
+    <None Include="../../README.md;../../LICENSE" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+</Project>

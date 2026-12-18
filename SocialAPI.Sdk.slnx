@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/SocialAPI.Sdk/SocialAPI.Sdk.csproj" />
+  <Project Path="tests/SocialAPI.Sdk.Tests/SocialAPI.Sdk.Tests.csproj" />
+</Solution>
