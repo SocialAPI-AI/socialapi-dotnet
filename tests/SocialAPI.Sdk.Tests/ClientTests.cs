@@ -113,10 +113,13 @@ public class ClientTests
         Assert.Single(server.Calls);
     }
 
-    [Fact]
-    public async Task SurfacesTheStatusOfAnErrorThatIsNotJson()
+    [Theory]
+    [InlineData("text/html", "<html>Bad gateway</html>")]
+    [InlineData("text/plain; charset=utf-8", "error code: 502")]
+    [InlineData("application/json", "error code: 502")]
+    public async Task SurfacesTheStatusOfAnErrorThatIsNotJson(string contentType, string body)
     {
-        await using var server = await StubServer.Start(502, "<html>Bad gateway</html>", "text/html");
+        await using var server = await StubServer.Start(502, body, contentType);
 
         var error = await Assert.ThrowsAnyAsync<ApiException>(() => server.Client().Posts["p_1"].GetAsync(cancellationToken: Cancel));
 

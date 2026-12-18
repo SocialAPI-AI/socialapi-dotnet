@@ -5,8 +5,10 @@ using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Kiota.Abstractions;
 using Microsoft.Kiota.Abstractions.Authentication;
+using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Http.HttpClientLibrary;
 using Microsoft.Kiota.Http.HttpClientLibrary.Middleware.Options;
+using Microsoft.Kiota.Serialization.Json;
 
 namespace SocialApi;
 
@@ -49,7 +51,10 @@ public static class SocialApiClientFactory
             new RetryHandlerOption { ShouldRetry = ShouldRetry, RetriesTimeLimit = MaxRetryWait },
         });
         http.Timeout = timeout ?? DefaultTimeout;
-        return new SocialApiClient(new HttpClientRequestAdapter(new ApiKeyProvider(apiKey, uri), httpClient: http) { BaseUrl = baseUrl });
+        // JSON only: Kiota's default registry, shared by the process, also has a text parser,
+        // which turns a text/plain error into an InvalidOperationException without the status.
+        var parsers = new ParseNodeFactoryRegistry { ContentTypeAssociatedFactories = { ["application/json"] = new JsonParseNodeFactory() } };
+        return new SocialApiClient(new HttpClientRequestAdapter(new ApiKeyProvider(apiKey, uri), parsers, httpClient: http) { BaseUrl = baseUrl });
     }
 
     // Kiota's default also repeats a write, which could publish a post or a reply twice.
