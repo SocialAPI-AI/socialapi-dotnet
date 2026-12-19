@@ -44,6 +44,7 @@ namespace SocialApi.Platforms.Youtube.Comments.Item.Moderate
         /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 401 status code</exception>
         /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 403 status code</exception>
         /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 404 status code</exception>
+        /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 429 status code</exception>
         /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 501 status code</exception>
         /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 4XX or 5XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -63,6 +64,7 @@ namespace SocialApi.Platforms.Youtube.Comments.Item.Moderate
                 { "401", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "403", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "404", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
+                { "429", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "501", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "XXX", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
             };

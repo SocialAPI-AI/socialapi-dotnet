@@ -34,7 +34,7 @@ namespace SocialApi.Posts.Validate
         {
         }
         /// <summary>
-        /// Returns media and text constraints for all supported platforms. Cacheable.
+        /// Returns media and text constraints for all supported platforms. Cacheable.`video_cover` says whether a video post on the platform takes, through SocialAPI, a cover image (`cover_url`) and a cover frame (`video_cover_timestamp_ms`). TikTok accounts on the Creator path take a frame only, and TikTok drafts take neither.
         /// </summary>
         /// <returns>A <see cref="global::SocialApi.Models.PlatformConstraintsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -61,7 +61,7 @@ namespace SocialApi.Posts.Validate
             return await RequestAdapter.SendAsync<global::SocialApi.Models.PlatformConstraintsResponse>(requestInfo, global::SocialApi.Models.PlatformConstraintsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Dry-run validation. Returns errors for hard limit violations and warnings for best-practice issues.
+        /// Dry-run validation. Returns errors for hard limit violations and warnings for best-practice issues.Video cover keys are checked too: `cover_url` or `video_cover_timestamp_ms` on a target that does not take it returns a warning, and a malformed value or a frame at or past the end of the video returns an error. Send `targets` or `account_ids` to run these checks.
         /// </summary>
         /// <returns>A <see cref="global::SocialApi.Models.ValidatePostResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -90,7 +90,7 @@ namespace SocialApi.Posts.Validate
             return await RequestAdapter.SendAsync<global::SocialApi.Models.ValidatePostResponse>(requestInfo, global::SocialApi.Models.ValidatePostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns media and text constraints for all supported platforms. Cacheable.
+        /// Returns media and text constraints for all supported platforms. Cacheable.`video_cover` says whether a video post on the platform takes, through SocialAPI, a cover image (`cover_url`) and a cover frame (`video_cover_timestamp_ms`). TikTok accounts on the Creator path take a frame only, and TikTok drafts take neither.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -109,7 +109,7 @@ namespace SocialApi.Posts.Validate
             return requestInfo;
         }
         /// <summary>
-        /// Dry-run validation. Returns errors for hard limit violations and warnings for best-practice issues.
+        /// Dry-run validation. Returns errors for hard limit violations and warnings for best-practice issues.Video cover keys are checked too: `cover_url` or `video_cover_timestamp_ms` on a target that does not take it returns a warning, and a malformed value or a frame at or past the end of the video returns an error. Send `targets` or `account_ids` to run these checks.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -140,7 +140,7 @@ namespace SocialApi.Posts.Validate
             return new global::SocialApi.Posts.Validate.ValidateRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns media and text constraints for all supported platforms. Cacheable.
+        /// Returns media and text constraints for all supported platforms. Cacheable.`video_cover` says whether a video post on the platform takes, through SocialAPI, a cover image (`cover_url`) and a cover frame (`video_cover_timestamp_ms`). TikTok accounts on the Creator path take a frame only, and TikTok drafts take neither.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ValidateRequestBuilderGetQueryParameters 
