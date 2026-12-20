@@ -4,12 +4,14 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using SocialApi.Accounts.Item.Ads.Account;
 using SocialApi.Accounts.Item.Ads.AdSets;
+using SocialApi.Accounts.Item.Ads.Assets;
 using SocialApi.Accounts.Item.Ads.Audiences;
 using SocialApi.Accounts.Item.Ads.Boosts;
 using SocialApi.Accounts.Item.Ads.Campaigns;
 using SocialApi.Accounts.Item.Ads.Conversions;
 using SocialApi.Accounts.Item.Ads.Creatives;
 using SocialApi.Accounts.Item.Ads.Insights;
+using SocialApi.Accounts.Item.Ads.Keywords;
 using SocialApi.Accounts.Item.Ads.LeadForms;
 using SocialApi.Accounts.Item.Ads.LeadWebhook;
 using SocialApi.Accounts.Item.Ads.Leads;
@@ -43,6 +45,11 @@ namespace SocialApi.Accounts.Item.Ads
         {
             get => new global::SocialApi.Accounts.Item.Ads.AdSets.AdSetsRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The assets property</summary>
+        public global::SocialApi.Accounts.Item.Ads.Assets.AssetsRequestBuilder Assets
+        {
+            get => new global::SocialApi.Accounts.Item.Ads.Assets.AssetsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The audiences property</summary>
         public global::SocialApi.Accounts.Item.Ads.Audiences.AudiencesRequestBuilder Audiences
         {
@@ -72,6 +79,11 @@ namespace SocialApi.Accounts.Item.Ads
         public global::SocialApi.Accounts.Item.Ads.Insights.InsightsRequestBuilder Insights
         {
             get => new global::SocialApi.Accounts.Item.Ads.Insights.InsightsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The keywords property</summary>
+        public global::SocialApi.Accounts.Item.Ads.Keywords.KeywordsRequestBuilder Keywords
+        {
+            get => new global::SocialApi.Accounts.Item.Ads.Keywords.KeywordsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The leadForms property</summary>
         public global::SocialApi.Accounts.Item.Ads.LeadForms.LeadFormsRequestBuilder LeadForms
