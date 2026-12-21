@@ -56,7 +56,7 @@ namespace SocialApi.Models
 #else
         public global::SocialApi.Models.AdBoostRequest_options Options { get; set; }
 #endif
-        /// <summary>The platform&apos;s own post id, for a post not published through SocialAPI.</summary>
+        /// <summary>The platform&apos;s own post id, for a post not published through SocialAPI.ai.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PlatformPostId { get; set; }
@@ -64,7 +64,7 @@ namespace SocialApi.Models
 #else
         public string PlatformPostId { get; set; }
 #endif
-        /// <summary>SocialAPI post id of a published post on a platform this ad account can promote (Facebook or Instagram for meta_ads, TikTok for tiktok_ads).</summary>
+        /// <summary>SocialAPI.ai post id of a published post on a platform this ad account can promote (Facebook or Instagram for meta_ads, TikTok for tiktok_ads).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PostId { get; set; }

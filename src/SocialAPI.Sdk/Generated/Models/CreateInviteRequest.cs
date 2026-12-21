@@ -32,7 +32,7 @@ namespace SocialApi.Models
 #else
         public string ManagerEmail { get; set; }
 #endif
-        /// <summary>Set to true to connect the profile through the Google login of manager_email instead of the login of the person who opens the link. That person only signs in to add manager_email as a manager. The profile is connected to the brand, and account.connected is sent, once manager_email has access to it. Requires manager_email to be the email of a Google login you already connected to SocialAPI, otherwise the request fails with validation.manager_login_required. Follow the result in manager_invite of GET /v1/invites.</summary>
+        /// <summary>Set to true to connect the profile through the Google login of manager_email instead of the login of the person who opens the link. That person only signs in to add manager_email as a manager. The profile is connected to the brand, and account.connected is sent, once manager_email has access to it. Requires manager_email to be the email of a Google login you already connected to SocialAPI.ai, otherwise the request fails with validation.manager_login_required. Follow the result in manager_invite of GET /v1/invites.</summary>
         public bool? ManagerOnly { get; set; }
         /// <summary>The permissions the connected account gets, which are the only ones the invited person is asked to grant. Omit it to keep the brand&apos;s current permissions for this platform, or to give every permission if it has none. Valid values: posts.read, posts.write, comments.read, comments.write, messages.read, messages.write, reviews.read, reviews.write, analytics.read.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

@@ -14,7 +14,15 @@ namespace SocialApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The attachment_type property</summary>
+        /// <summary>Attachments lists every attachment of the message, empty when there is none.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::SocialApi.Models.MessageAttachment>? Attachments { get; set; }
+#nullable restore
+#else
+        public List<global::SocialApi.Models.MessageAttachment> Attachments { get; set; }
+#endif
+        /// <summary>AttachmentType is the platform&apos;s own label for the first attachment, such as document or share. Use the type in attachments for a normalized value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AttachmentType { get; set; }
@@ -22,7 +30,7 @@ namespace SocialApi.Models
 #else
         public string AttachmentType { get; set; }
 #endif
-        /// <summary>The attachment_url property</summary>
+        /// <summary>AttachmentURL is the URL of the first attachment.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AttachmentUrl { get; set; }
@@ -63,6 +71,14 @@ namespace SocialApi.Models
 #nullable restore
 #else
         public string PlatformId { get; set; }
+#endif
+        /// <summary>Reactions lists the emojis on the message, at most one from each side.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::SocialApi.Models.MessageReaction>? Reactions { get; set; }
+#nullable restore
+#else
+        public List<global::SocialApi.Models.MessageReaction> Reactions { get; set; }
 #endif
         /// <summary>ReplyTo is the message this one replies to, or null when it is not a reply.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -133,11 +149,13 @@ namespace SocialApi.Models
             {
                 { "attachment_type", n => { AttachmentType = n.GetStringValue(); } },
                 { "attachment_url", n => { AttachmentUrl = n.GetStringValue(); } },
+                { "attachments", n => { Attachments = n.GetCollectionOfObjectValues<global::SocialApi.Models.MessageAttachment>(global::SocialApi.Models.MessageAttachment.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "conversation_id", n => { ConversationId = n.GetStringValue(); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "direction", n => { Direction = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "platform_id", n => { PlatformId = n.GetStringValue(); } },
+                { "reactions", n => { Reactions = n.GetCollectionOfObjectValues<global::SocialApi.Models.MessageReaction>(global::SocialApi.Models.MessageReaction.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "reply_to", n => { ReplyTo = n.GetObjectValue<global::SocialApi.Models.MessageReply>(global::SocialApi.Models.MessageReply.CreateFromDiscriminatorValue); } },
                 { "sender_id", n => { SenderId = n.GetStringValue(); } },
                 { "sender_name", n => { SenderName = n.GetStringValue(); } },
@@ -153,6 +171,7 @@ namespace SocialApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::SocialApi.Models.MessageAttachment>("attachments", Attachments);
             writer.WriteStringValue("attachment_type", AttachmentType);
             writer.WriteStringValue("attachment_url", AttachmentUrl);
             writer.WriteStringValue("conversation_id", ConversationId);
@@ -160,6 +179,7 @@ namespace SocialApi.Models
             writer.WriteStringValue("direction", Direction);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("platform_id", PlatformId);
+            writer.WriteCollectionOfObjectValues<global::SocialApi.Models.MessageReaction>("reactions", Reactions);
             writer.WriteObjectValue<global::SocialApi.Models.MessageReply>("reply_to", ReplyTo);
             writer.WriteStringValue("sender_id", SenderId);
             writer.WriteStringValue("sender_name", SenderName);

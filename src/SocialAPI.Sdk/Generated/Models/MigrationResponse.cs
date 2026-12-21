@@ -16,7 +16,7 @@ namespace SocialApi.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>When the accounts were last read, RFC 3339. Null until the first read succeeds.</summary>
         public DateTimeOffset? AssessedAt { get; set; }
-        /// <summary>Your accounts and how they map to SocialAPI. Null until started, or when your provider could not be read.</summary>
+        /// <summary>Your accounts and how they map to SocialAPI.ai. Null until started, or when your provider could not be read.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::SocialApi.Models.MigrationAssessment? Assessment { get; set; }
@@ -60,7 +60,7 @@ namespace SocialApi.Models
 #endif
         /// <summary>When the migration started, RFC 3339. Null until started.</summary>
         public DateTimeOffset? CreatedAt { get; set; }
-        /// <summary>Accounts already reconnected to SocialAPI.</summary>
+        /// <summary>Accounts already reconnected to SocialAPI.ai.</summary>
         public long? CutOver { get; set; }
         /// <summary>Requests sent through the base URL since the migration started.</summary>
         public long? ForwardedCalls { get; set; }

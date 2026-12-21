@@ -22,7 +22,7 @@ namespace SocialApi.Models
 #else
         public List<global::SocialApi.Models.WhatsAppContact> Contacts { get; set; }
 #endif
-        /// <summary>MessageID is the SocialAPI message ID for the send, matching the &quot;id&quot;field on the dm.status.* webhooks for this message. Empty when WhatsAppreturned no wamid or no canonical wa_id, since an ID built from half thepair would collide across conversations.</summary>
+        /// <summary>MessageID is the SocialAPI.ai message ID for the send, matching the &quot;id&quot;field on the dm.status.* webhooks for this message. Empty when WhatsAppreturned no wamid or no canonical wa_id, since an ID built from half thepair would collide across conversations.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? MessageId { get; set; }

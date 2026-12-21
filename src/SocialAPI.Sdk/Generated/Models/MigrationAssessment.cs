@@ -34,7 +34,7 @@ namespace SocialApi.Models
 #else
         public global::SocialApi.Models.MigrationPlan RecommendedPlan { get; set; }
 #endif
-        /// <summary>Accounts SocialAPI can serve.</summary>
+        /// <summary>Accounts SocialAPI.ai can serve.</summary>
         public long? ServableAccounts { get; set; }
         /// <summary>Accounts that stay with your provider, by platform.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

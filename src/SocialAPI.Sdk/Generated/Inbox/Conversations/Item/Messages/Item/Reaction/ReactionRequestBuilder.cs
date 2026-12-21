@@ -69,7 +69,7 @@ namespace SocialApi.Inbox.Conversations.Item.Messages.Item.Reaction
             return await RequestAdapter.SendAsync<global::SocialApi.Models.SuccessResponse>(requestInfo, global::SocialApi.Models.SuccessResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Adds or replaces the account&apos;s emoji reaction on a message. Send the emoji character itself. Supported on Instagram and Facebook Messenger.
+        /// Adds or replaces the account&apos;s emoji reaction on a message. Send the emoji character itself. Available when the conversation&apos;s capabilities.reactions is true. When capabilities.reaction_emojis is a list, use one of its emojis.
         /// </summary>
         /// <returns>A <see cref="global::SocialApi.Models.SuccessResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -125,7 +125,7 @@ namespace SocialApi.Inbox.Conversations.Item.Messages.Item.Reaction
             return requestInfo;
         }
         /// <summary>
-        /// Adds or replaces the account&apos;s emoji reaction on a message. Send the emoji character itself. Supported on Instagram and Facebook Messenger.
+        /// Adds or replaces the account&apos;s emoji reaction on a message. Send the emoji character itself. Available when the conversation&apos;s capabilities.reactions is true. When capabilities.reaction_emojis is a list, use one of its emojis.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

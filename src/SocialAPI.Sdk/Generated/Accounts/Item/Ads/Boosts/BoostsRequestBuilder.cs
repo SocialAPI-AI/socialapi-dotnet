@@ -34,7 +34,7 @@ namespace SocialApi.Accounts.Item.Ads.Boosts
         {
         }
         /// <summary>
-        /// Promotes an existing post: creates its campaign, ad set and ad and returns their ids. Boosts Facebook and Instagram posts through a meta_ads account and TikTok posts through a tiktok_ads account. Send post_id for a post published through SocialAPI, or platform_post_id. A budget is required. The boost is created paused unless status is active. No credit cost.
+        /// Promotes an existing post: creates its campaign, ad set and ad and returns their ids. Boosts Facebook and Instagram posts through a meta_ads account and TikTok posts through a tiktok_ads account. Send post_id for a post published through SocialAPI.ai, or platform_post_id. A budget is required. The boost is created paused unless status is active. No credit cost.
         /// </summary>
         /// <returns>A <see cref="global::SocialApi.Models.AdBoostResult"/></returns>
         /// <param name="body">The request body</param>
@@ -71,7 +71,7 @@ namespace SocialApi.Accounts.Item.Ads.Boosts
             return await RequestAdapter.SendAsync<global::SocialApi.Models.AdBoostResult>(requestInfo, global::SocialApi.Models.AdBoostResult.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Promotes an existing post: creates its campaign, ad set and ad and returns their ids. Boosts Facebook and Instagram posts through a meta_ads account and TikTok posts through a tiktok_ads account. Send post_id for a post published through SocialAPI, or platform_post_id. A budget is required. The boost is created paused unless status is active. No credit cost.
+        /// Promotes an existing post: creates its campaign, ad set and ad and returns their ids. Boosts Facebook and Instagram posts through a meta_ads account and TikTok posts through a tiktok_ads account. Send post_id for a post published through SocialAPI.ai, or platform_post_id. A budget is required. The boost is created paused unless status is active. No credit cost.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

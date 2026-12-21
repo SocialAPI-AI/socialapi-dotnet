@@ -37,7 +37,7 @@ namespace SocialApi.Posts
             get => new global::SocialApi.Posts.Validate.ValidateRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the SocialApi.posts.item collection</summary>
-        /// <param name="position">SocialAPI post ID (UUID) or platform post ID</param>
+        /// <param name="position">SocialAPI.ai post ID (UUID) or platform post ID</param>
         /// <returns>A <see cref="global::SocialApi.Posts.Item.WithPost_ItemRequestBuilder"/></returns>
         public global::SocialApi.Posts.Item.WithPost_ItemRequestBuilder this[string position]
         {

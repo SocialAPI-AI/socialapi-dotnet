@@ -19,7 +19,7 @@ namespace SocialApi.Inbox.Conversations.Item.Messages
     public partial class MessagesRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the SocialApi.inbox.conversations.item.messages.item collection</summary>
-        /// <param name="position">Platform message ID to react to</param>
+        /// <param name="position">The message&apos;s platform_id</param>
         /// <returns>A <see cref="global::SocialApi.Inbox.Conversations.Item.Messages.Item.WithMessage_ItemRequestBuilder"/></returns>
         public global::SocialApi.Inbox.Conversations.Item.Messages.Item.WithMessage_ItemRequestBuilder this[string position]
         {

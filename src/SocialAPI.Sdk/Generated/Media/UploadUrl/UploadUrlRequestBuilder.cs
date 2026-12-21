@@ -106,7 +106,7 @@ namespace SocialApi.Media.UploadUrl
             [QueryParameter("filename")]
             public string Filename { get; set; }
 #endif
-            /// <summary>MIME type (e.g. image/jpeg, video/mp4, or application/pdf for a LinkedIn document post)</summary>
+            /// <summary>MIME type of the file, such as image/jpeg, video/mp4, audio/ogg or application/pdf</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("media_type")]

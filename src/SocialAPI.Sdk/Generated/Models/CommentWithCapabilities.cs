@@ -74,7 +74,7 @@ namespace SocialApi.Models
         public DateTimeOffset? CreatedAt { get; set; }
         /// <summary>The has_replies property</summary>
         public bool? HasReplies { get; set; }
-        /// <summary>ID is the canonical SocialAPI interaction id (sapi_cmt_…). Prefer it overplatform_id, which is retained for backward compatibility.</summary>
+        /// <summary>ID is the canonical SocialAPI.ai interaction id (sapi_cmt_…). Prefer it overplatform_id, which is retained for backward compatibility.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
@@ -88,7 +88,7 @@ namespace SocialApi.Models
         public bool? IsOwner { get; set; }
         /// <summary>The like_count property</summary>
         public long? LikeCount { get; set; }
-        /// <summary>LikedByViewer is true when the connected account has liked this comment.LinkedIn reports it directly. Instagram and Facebook do not report it onthe comment read, so there it means &quot;liked through SocialAPI&quot;: a like madein the platform&apos;s own app is not reflected.</summary>
+        /// <summary>LikedByViewer is true when the connected account has liked this comment.LinkedIn reports it directly. Instagram and Facebook do not report it onthe comment read, so there it means &quot;liked through SocialAPI.ai&quot;: a like madein the platform&apos;s own app is not reflected.</summary>
         public bool? LikedByViewer { get; set; }
         /// <summary>ModerationStatus is the platform&apos;s moderation state for this comment, whenexposed: &quot;published&quot;, &quot;held_for_review&quot;, &quot;likely_spam&quot;, or &quot;rejected&quot;.Empty when unknown or not applicable. [platform: youtube]</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

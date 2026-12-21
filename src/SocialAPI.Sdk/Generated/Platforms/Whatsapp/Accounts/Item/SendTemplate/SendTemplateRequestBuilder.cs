@@ -34,7 +34,7 @@ namespace SocialApi.Platforms.Whatsapp.Accounts.Item.SendTemplate
         {
         }
         /// <summary>
-        /// Sends an approved WhatsApp template message to a recipient phone number. Template messages can be sent outside the 24-hour customer service window. The template must already be APPROVED on the WABA, and the language code must match an approved variant. Component parameter order must match the template&apos;s placeholders. A template with an IMAGE, VIDEO or DOCUMENT header needs a header component with one parameter of that type, carrying a link or a media_id. The response includes message_id, the SocialAPI message ID for the send, which matches the id field on the dm.status.* webhooks for this message.
+        /// Sends an approved WhatsApp template message to a recipient phone number. Template messages can be sent outside the 24-hour customer service window. The template must already be APPROVED on the WABA, and the language code must match an approved variant. Component parameter order must match the template&apos;s placeholders. A template with an IMAGE, VIDEO or DOCUMENT header needs a header component with one parameter of that type, carrying a link or a media_id. The response includes message_id, the SocialAPI.ai message ID for the send, which matches the id field on the dm.status.* webhooks for this message.
         /// </summary>
         /// <returns>A <see cref="global::SocialApi.Models.WhatsAppSendTemplateResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -71,7 +71,7 @@ namespace SocialApi.Platforms.Whatsapp.Accounts.Item.SendTemplate
             return await RequestAdapter.SendAsync<global::SocialApi.Models.WhatsAppSendTemplateResponse>(requestInfo, global::SocialApi.Models.WhatsAppSendTemplateResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Sends an approved WhatsApp template message to a recipient phone number. Template messages can be sent outside the 24-hour customer service window. The template must already be APPROVED on the WABA, and the language code must match an approved variant. Component parameter order must match the template&apos;s placeholders. A template with an IMAGE, VIDEO or DOCUMENT header needs a header component with one parameter of that type, carrying a link or a media_id. The response includes message_id, the SocialAPI message ID for the send, which matches the id field on the dm.status.* webhooks for this message.
+        /// Sends an approved WhatsApp template message to a recipient phone number. Template messages can be sent outside the 24-hour customer service window. The template must already be APPROVED on the WABA, and the language code must match an approved variant. Component parameter order must match the template&apos;s placeholders. A template with an IMAGE, VIDEO or DOCUMENT header needs a header component with one parameter of that type, carrying a link or a media_id. The response includes message_id, the SocialAPI.ai message ID for the send, which matches the id field on the dm.status.* webhooks for this message.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -34,7 +34,7 @@ namespace SocialApi.Inbox.Conversations.Item.SenderAction
         {
         }
         /// <summary>
-        /// Shows the other participant a typing indicator, or marks their messages as seen, without sending a message. Free: no interaction credit is used.Supported on Instagram, Facebook Messenger and WhatsApp. On Instagram and Messenger the typing indicator clears after 20 seconds or when you send a message. On WhatsApp, typing_on also marks the contact&apos;s latest message as read, clears after 25 seconds or when you reply, and needs at least one message from the contact. WhatsApp has no typing_off and returns 400. Marking a message seen on WhatsApp also marks every earlier message in the chat as read.
+        /// Shows the other participant a typing indicator, or marks their messages as seen, without sending a message. Free: no interaction credit is used.Available when the conversation&apos;s capabilities.typing or capabilities.mark_seen is true. On Instagram and Messenger the typing indicator clears after 20 seconds or when you send a message. On WhatsApp, typing_on also marks the contact&apos;s latest message as read, clears after 25 seconds or when you reply, and needs at least one message from the contact. On WhatsApp, mark_seen also marks every earlier message in the chat as read. On Telegram, typing_on clears after about 5 seconds and mark_seen is not supported. On WhatsApp and Telegram, typing_off is accepted and does nothing. Bluesky supports mark_seen, not typing. An action the platform does not offer returns 400 validation.sender_action_unsupported.
         /// </summary>
         /// <returns>A <see cref="global::SocialApi.Models.SuccessResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -44,7 +44,6 @@ namespace SocialApi.Inbox.Conversations.Item.SenderAction
         /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 401 status code</exception>
         /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 404 status code</exception>
         /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 429 status code</exception>
-        /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 501 status code</exception>
         /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 503 status code</exception>
         /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 4XX or 5XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -64,14 +63,13 @@ namespace SocialApi.Inbox.Conversations.Item.SenderAction
                 { "401", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "404", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "429", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
-                { "501", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "503", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "XXX", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::SocialApi.Models.SuccessResponse>(requestInfo, global::SocialApi.Models.SuccessResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Shows the other participant a typing indicator, or marks their messages as seen, without sending a message. Free: no interaction credit is used.Supported on Instagram, Facebook Messenger and WhatsApp. On Instagram and Messenger the typing indicator clears after 20 seconds or when you send a message. On WhatsApp, typing_on also marks the contact&apos;s latest message as read, clears after 25 seconds or when you reply, and needs at least one message from the contact. WhatsApp has no typing_off and returns 400. Marking a message seen on WhatsApp also marks every earlier message in the chat as read.
+        /// Shows the other participant a typing indicator, or marks their messages as seen, without sending a message. Free: no interaction credit is used.Available when the conversation&apos;s capabilities.typing or capabilities.mark_seen is true. On Instagram and Messenger the typing indicator clears after 20 seconds or when you send a message. On WhatsApp, typing_on also marks the contact&apos;s latest message as read, clears after 25 seconds or when you reply, and needs at least one message from the contact. On WhatsApp, mark_seen also marks every earlier message in the chat as read. On Telegram, typing_on clears after about 5 seconds and mark_seen is not supported. On WhatsApp and Telegram, typing_off is accepted and does nothing. Bluesky supports mark_seen, not typing. An action the platform does not offer returns 400 validation.sender_action_unsupported.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

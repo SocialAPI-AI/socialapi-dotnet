@@ -6,6 +6,7 @@ using SocialApi.Inbox.Comments;
 using SocialApi.Inbox.Conversations;
 using SocialApi.Inbox.Media;
 using SocialApi.Inbox.Reviews;
+using SocialApi.Inbox.SavedReplies;
 using SocialApi.Inbox.Sync;
 using System.Collections.Generic;
 using System.IO;
@@ -38,6 +39,11 @@ namespace SocialApi.Inbox
         public global::SocialApi.Inbox.Reviews.ReviewsRequestBuilder Reviews
         {
             get => new global::SocialApi.Inbox.Reviews.ReviewsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The savedReplies property</summary>
+        public global::SocialApi.Inbox.SavedReplies.SavedRepliesRequestBuilder SavedReplies
+        {
+            get => new global::SocialApi.Inbox.SavedReplies.SavedRepliesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The sync property</summary>
         public global::SocialApi.Inbox.Sync.SyncRequestBuilder Sync

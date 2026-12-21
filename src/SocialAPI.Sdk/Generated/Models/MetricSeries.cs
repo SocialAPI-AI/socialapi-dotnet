@@ -48,7 +48,7 @@ namespace SocialApi.Models
 #else
         public List<global::SocialApi.Models.AnalyticsPoint> Points { get; set; }
 #endif
-        /// <summary>Source is reported (the platform&apos;s own figure for that day), sampled (the total as it stood that day), owned (counted by SocialAPI), or mixed when the sum combines more than one.</summary>
+        /// <summary>Source is reported (the platform&apos;s own figure for that day), sampled (the total as it stood that day), owned (counted by SocialAPI.ai), or mixed when the sum combines more than one.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Source { get; set; }

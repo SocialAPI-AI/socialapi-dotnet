@@ -34,7 +34,7 @@ namespace SocialApi.Posts.Item.Metrics
         {
         }
         /// <summary>
-        /// Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI post ID or a platform post ID.Instagram targets add views, reach and interactions, plus follows, profile visits and profile actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the platform does not report for a post is omitted. If an Instagram target returns none of them, reconnect the account to grant the insights permission.
+        /// Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI.ai post ID or a platform post ID.Instagram targets add views, reach and interactions, plus follows, profile visits and profile actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the platform does not report for a post is omitted. If an Instagram target returns none of them, reconnect the account to grant the insights permission.
         /// </summary>
         /// <returns>A <see cref="global::SocialApi.Models.MetricsResponseWrapper"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,7 +63,7 @@ namespace SocialApi.Posts.Item.Metrics
             return await RequestAdapter.SendAsync<global::SocialApi.Models.MetricsResponseWrapper>(requestInfo, global::SocialApi.Models.MetricsResponseWrapper.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI post ID or a platform post ID.Instagram targets add views, reach and interactions, plus follows, profile visits and profile actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the platform does not report for a post is omitted. If an Instagram target returns none of them, reconnect the account to grant the insights permission.
+        /// Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI.ai post ID or a platform post ID.Instagram targets add views, reach and interactions, plus follows, profile visits and profile actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the platform does not report for a post is omitted. If an Instagram target returns none of them, reconnect the account to grant the insights permission.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

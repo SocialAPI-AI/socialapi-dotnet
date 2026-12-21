@@ -91,7 +91,7 @@ namespace SocialApi.Posts.Item
             return await RequestAdapter.SendAsync<global::SocialApi.Models.DeletePostResponse>(requestInfo, global::SocialApi.Models.DeletePostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Fetch a post with all platform delivery details. Accepts the SocialAPI post ID or a platform post ID (the platform&apos;s native ID for a published target).
+        /// Fetch a post with all platform delivery details. Accepts the SocialAPI.ai post ID or a platform post ID (the platform&apos;s native ID for a published target).
         /// </summary>
         /// <returns>A <see cref="global::SocialApi.Models.PostResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -174,7 +174,7 @@ namespace SocialApi.Posts.Item
             return requestInfo;
         }
         /// <summary>
-        /// Fetch a post with all platform delivery details. Accepts the SocialAPI post ID or a platform post ID (the platform&apos;s native ID for a published target).
+        /// Fetch a post with all platform delivery details. Accepts the SocialAPI.ai post ID or a platform post ID (the platform&apos;s native ID for a published target).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

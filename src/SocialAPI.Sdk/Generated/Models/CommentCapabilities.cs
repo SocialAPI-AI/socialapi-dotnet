@@ -24,6 +24,8 @@ namespace SocialApi.Models
         public bool? CanPrivateReply { get; set; }
         /// <summary>The can_reply property</summary>
         public bool? CanReply { get; set; }
+        /// <summary>CanReplyWithMedia is true when a reply to this comment can carry an image.</summary>
+        public bool? CanReplyWithMedia { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::SocialApi.Models.CommentCapabilities"/> and sets the default values.
         /// </summary>
@@ -54,6 +56,7 @@ namespace SocialApi.Models
                 { "can_like", n => { CanLike = n.GetBoolValue(); } },
                 { "can_private_reply", n => { CanPrivateReply = n.GetBoolValue(); } },
                 { "can_reply", n => { CanReply = n.GetBoolValue(); } },
+                { "can_reply_with_media", n => { CanReplyWithMedia = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -68,6 +71,7 @@ namespace SocialApi.Models
             writer.WriteBoolValue("can_like", CanLike);
             writer.WriteBoolValue("can_private_reply", CanPrivateReply);
             writer.WriteBoolValue("can_reply", CanReply);
+            writer.WriteBoolValue("can_reply_with_media", CanReplyWithMedia);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

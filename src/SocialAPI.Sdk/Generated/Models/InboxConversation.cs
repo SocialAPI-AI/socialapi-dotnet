@@ -22,6 +22,14 @@ namespace SocialApi.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Capabilities is what you can send and do in this conversation.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::SocialApi.Models.ConversationCapabilities? Capabilities { get; set; }
+#nullable restore
+#else
+        public global::SocialApi.Models.ConversationCapabilities Capabilities { get; set; }
+#endif
         /// <summary>The created_at property</summary>
         public DateTimeOffset? CreatedAt { get; set; }
         /// <summary>The id property</summary>
@@ -42,6 +50,14 @@ namespace SocialApi.Models
 #endif
         /// <summary>The last_message_at property</summary>
         public DateTimeOffset? LastMessageAt { get; set; }
+        /// <summary>LastMessageAttachment is the first attachment of the latest message, or null when that message has none.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::SocialApi.Models.LastMessageAttachment? LastMessageAttachment { get; set; }
+#nullable restore
+#else
+        public global::SocialApi.Models.LastMessageAttachment LastMessageAttachment { get; set; }
+#endif
         /// <summary>The page_id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -130,10 +146,12 @@ namespace SocialApi.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "account_id", n => { AccountId = n.GetStringValue(); } },
+                { "capabilities", n => { Capabilities = n.GetObjectValue<global::SocialApi.Models.ConversationCapabilities>(global::SocialApi.Models.ConversationCapabilities.CreateFromDiscriminatorValue); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "last_message", n => { LastMessage = n.GetStringValue(); } },
                 { "last_message_at", n => { LastMessageAt = n.GetDateTimeOffsetValue(); } },
+                { "last_message_attachment", n => { LastMessageAttachment = n.GetObjectValue<global::SocialApi.Models.LastMessageAttachment>(global::SocialApi.Models.LastMessageAttachment.CreateFromDiscriminatorValue); } },
                 { "page_id", n => { PageId = n.GetStringValue(); } },
                 { "participant_id", n => { ParticipantId = n.GetStringValue(); } },
                 { "participant_name", n => { ParticipantName = n.GetStringValue(); } },
@@ -154,10 +172,12 @@ namespace SocialApi.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("account_id", AccountId);
+            writer.WriteObjectValue<global::SocialApi.Models.ConversationCapabilities>("capabilities", Capabilities);
             writer.WriteDateTimeOffsetValue("created_at", CreatedAt);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("last_message", LastMessage);
             writer.WriteDateTimeOffsetValue("last_message_at", LastMessageAt);
+            writer.WriteObjectValue<global::SocialApi.Models.LastMessageAttachment>("last_message_attachment", LastMessageAttachment);
             writer.WriteStringValue("page_id", PageId);
             writer.WriteStringValue("participant_id", ParticipantId);
             writer.WriteStringValue("participant_name", ParticipantName);

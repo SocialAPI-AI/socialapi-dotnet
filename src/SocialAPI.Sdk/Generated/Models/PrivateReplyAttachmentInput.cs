@@ -22,7 +22,7 @@ namespace SocialApi.Models
 #else
         public string Source { get; set; }
 #endif
-        /// <summary>SourceType selects how Source is interpreted:  - &quot;url&quot;: Source is a publicly reachable media URL the platform fetches directly.  - &quot;media_id&quot;: Source is a file id in your SocialAPI media library    (GET /v1/media).  - &quot;platform_attachment_id&quot;: Source is an id of media already uploaded to the    target platform (for example a Meta attachment_id).</summary>
+        /// <summary>SourceType selects how Source is interpreted:  - &quot;url&quot;: Source is a publicly reachable media URL the platform fetches directly.  - &quot;media_id&quot;: Source is a file id in your SocialAPI.ai media library    (GET /v1/media).  - &quot;platform_attachment_id&quot;: Source is an id of media already uploaded to the    target platform (for example a Meta attachment_id).</summary>
         public global::SocialApi.Models.MediaSourceType? SourceType { get; set; }
         /// <summary>Type is the media kind. Optional for url and media_id sources (inferred fromthe file), required for platform_attachment_id.</summary>
         public global::SocialApi.Models.MediaFileType? Type { get; set; }

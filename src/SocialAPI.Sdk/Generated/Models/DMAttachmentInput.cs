@@ -30,11 +30,11 @@ namespace SocialApi.Models
 #else
         public string Source { get; set; }
 #endif
-        /// <summary>SourceType selects how Source is interpreted:  - &quot;url&quot;: Source is a publicly reachable media URL the platform fetches directly.  - &quot;media_id&quot;: Source is a file id in your SocialAPI media library    (GET /v1/media).  - &quot;platform_attachment_id&quot;: Source is an id of media already uploaded to the    target platform (for example a Meta attachment_id) to reuse without re-upload.</summary>
+        /// <summary>SourceType selects how Source is interpreted:  - &quot;url&quot;: Source is a publicly reachable media URL the platform fetches directly.  - &quot;media_id&quot;: Source is a file id in your SocialAPI.ai media library    (GET /v1/media).  - &quot;platform_attachment_id&quot;: Source is an id of media already uploaded to the    target platform (for example a Meta attachment_id) to reuse without re-upload.</summary>
         public global::SocialApi.Models.MediaSourceType? SourceType { get; set; }
         /// <summary>Type is the media kind. Optional for url and media_id sources (inferred fromthe file), required for platform_attachment_id (the platform exposes no URLto infer from).</summary>
         public global::SocialApi.Models.MediaFileType? Type { get; set; }
-        /// <summary>Voice sends an audio attachment as a native voice note (waveform andplayback-speed controls) instead of a file bubble. WhatsApp only, and onlyfor audio whose file is Ogg encoded with the OPUS codec; WhatsApp rejectsany other container or codec. Ignored on other platforms.</summary>
+        /// <summary>Voice sends an audio attachment as a voice note. With a media_id source, arecording of up to 5 minutes and 25 MB in WebM, MKV, Ogg, MP4, M4A, MOV, 3GP,3G2, MP3, AAC, WAV, AMR or FLAC is converted for the platform: it arrives as anative voice note on WhatsApp and Telegram, and as audio on Instagram andFacebook. Any other recording answers 400 validation.voice_note_invalid. Witha url source the file is sent as it is, so on WhatsApp and Telegram it must beOgg encoded with the OPUS codec. Ignored on other platforms.</summary>
         public bool? Voice { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::SocialApi.Models.DMAttachmentInput"/> and sets the default values.

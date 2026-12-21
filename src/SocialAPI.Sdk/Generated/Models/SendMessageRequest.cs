@@ -86,7 +86,7 @@ namespace SocialApi.Models
 #else
         public List<global::SocialApi.Models.MessageQuickReply> QuickReplies { get; set; }
 #endif
-        /// <summary>ReplyToMessageID makes the first sent bubble a reply to a specific priormessage (Meta reply_to.mid). Instagram/Facebook only.</summary>
+        /// <summary>ReplyToMessageID makes the first sent message a reply to an earlier one. Set it to that message&apos;s platform_id. Available when the conversation&apos;s capabilities.reply_to is true.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ReplyToMessageId { get; set; }
@@ -102,6 +102,8 @@ namespace SocialApi.Models
 #else
         public string Text { get; set; }
 #endif
+        /// <summary>TextFormat is plain by default: the text and captions are sent exactly as written. With markers, *bold*, _italic_, ~strike~ and ```mono``` at word boundaries are shown as formatted text. Use a format listed in the conversation&apos;s capabilities.text_formats.</summary>
+        public global::SocialApi.Models.DMTextFormat? TextFormat { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::SocialApi.Models.SendMessageRequest"/> and sets the default values.
         /// </summary>
@@ -138,6 +140,7 @@ namespace SocialApi.Models
                 { "quick_replies", n => { QuickReplies = n.GetCollectionOfObjectValues<global::SocialApi.Models.MessageQuickReply>(global::SocialApi.Models.MessageQuickReply.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "reply_to_message_id", n => { ReplyToMessageId = n.GetStringValue(); } },
                 { "text", n => { Text = n.GetStringValue(); } },
+                { "text_format", n => { TextFormat = n.GetEnumValue<global::SocialApi.Models.DMTextFormat>(); } },
             };
         }
         /// <summary>
@@ -158,6 +161,7 @@ namespace SocialApi.Models
             writer.WriteCollectionOfObjectValues<global::SocialApi.Models.MessageQuickReply>("quick_replies", QuickReplies);
             writer.WriteStringValue("reply_to_message_id", ReplyToMessageId);
             writer.WriteStringValue("text", Text);
+            writer.WriteEnumValue<global::SocialApi.Models.DMTextFormat>("text_format", TextFormat);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -14,7 +14,7 @@ namespace SocialApi.Models
     {
         /// <summary>AccountsExcluded is how many accounts in scope were left out becausethey lack the analytics.read permission.</summary>
         public long? AccountsExcluded { get; set; }
-        /// <summary>Activity is the daily count of replies, DMs and moderation SocialAPIperformed for the accounts in scope, the same series shape as thehistory routes.</summary>
+        /// <summary>Activity is the daily count of replies, DMs and moderation SocialAPI.aiperformed for the accounts in scope, the same series shape as thehistory routes.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::SocialApi.Models.MetricSeries>? Activity { get; set; }

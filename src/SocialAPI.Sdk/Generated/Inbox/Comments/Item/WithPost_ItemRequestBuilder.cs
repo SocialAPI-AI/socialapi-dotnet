@@ -76,7 +76,7 @@ namespace SocialApi.Inbox.Comments.Item
             return await RequestAdapter.SendAsync<global::SocialApi.Models.CommentsWithCapsListResponse>(requestInfo, global::SocialApi.Models.CommentsWithCapsListResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.
+        /// Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.On Facebook a reply can carry one image in attachment, with or without text.
         /// </summary>
         /// <returns>A <see cref="global::SocialApi.Models.ReplyToCommentSuccessResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -90,11 +90,11 @@ namespace SocialApi.Inbox.Comments.Item
         /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 4XX or 5XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::SocialApi.Models.ReplyToCommentSuccessResponse?> PostAsync(global::SocialApi.Models.ReplyToCommentRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::SocialApi.Models.ReplyToCommentSuccessResponse?> PostAsync(global::SocialApi.Models.ReplyCommentRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::SocialApi.Models.ReplyToCommentSuccessResponse> PostAsync(global::SocialApi.Models.ReplyToCommentRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::SocialApi.Models.ReplyToCommentSuccessResponse> PostAsync(global::SocialApi.Models.ReplyCommentRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -130,18 +130,18 @@ namespace SocialApi.Inbox.Comments.Item
             return requestInfo;
         }
         /// <summary>
-        /// Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.
+        /// Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.On Facebook a reply can carry one image in attachment, with or without text.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::SocialApi.Models.ReplyToCommentRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::SocialApi.Models.ReplyCommentRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::SocialApi.Models.ReplyToCommentRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::SocialApi.Models.ReplyCommentRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));

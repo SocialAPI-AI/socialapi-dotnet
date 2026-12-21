@@ -34,7 +34,7 @@ namespace SocialApi.Platforms.Linkedin.Insights
         {
         }
         /// <summary>
-        /// Returns the follower count plus per-post performance for a connected LinkedIn account. For a company Page, `posts` covers the Page&apos;s recent posts. For a personal profile, `posts` covers the 5 most recent posts published to it through SocialAPI, and `clicks` and `engagement_rate` are always 0. `kind` is `organization` for a Page and `member` for a profile.
+        /// Returns the follower count plus per-post performance for a connected LinkedIn account. For a company Page, `posts` covers the Page&apos;s recent posts. For a personal profile, `posts` covers the 5 most recent posts published to it through SocialAPI.ai, and `clicks` and `engagement_rate` are always 0. `kind` is `organization` for a Page and `member` for a profile.
         /// </summary>
         /// <returns>A <see cref="global::SocialApi.Models.LinkedInInsightsResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -65,7 +65,7 @@ namespace SocialApi.Platforms.Linkedin.Insights
             return await RequestAdapter.SendAsync<global::SocialApi.Models.LinkedInInsightsResponse>(requestInfo, global::SocialApi.Models.LinkedInInsightsResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the follower count plus per-post performance for a connected LinkedIn account. For a company Page, `posts` covers the Page&apos;s recent posts. For a personal profile, `posts` covers the 5 most recent posts published to it through SocialAPI, and `clicks` and `engagement_rate` are always 0. `kind` is `organization` for a Page and `member` for a profile.
+        /// Returns the follower count plus per-post performance for a connected LinkedIn account. For a company Page, `posts` covers the Page&apos;s recent posts. For a personal profile, `posts` covers the 5 most recent posts published to it through SocialAPI.ai, and `clicks` and `engagement_rate` are always 0. `kind` is `organization` for a Page and `member` for a profile.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -93,7 +93,7 @@ namespace SocialApi.Platforms.Linkedin.Insights
             return new global::SocialApi.Platforms.Linkedin.Insights.InsightsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns the follower count plus per-post performance for a connected LinkedIn account. For a company Page, `posts` covers the Page&apos;s recent posts. For a personal profile, `posts` covers the 5 most recent posts published to it through SocialAPI, and `clicks` and `engagement_rate` are always 0. `kind` is `organization` for a Page and `member` for a profile.
+        /// Returns the follower count plus per-post performance for a connected LinkedIn account. For a company Page, `posts` covers the Page&apos;s recent posts. For a personal profile, `posts` covers the 5 most recent posts published to it through SocialAPI.ai, and `clicks` and `engagement_rate` are always 0. `kind` is `organization` for a Page and `member` for a profile.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class InsightsRequestBuilderGetQueryParameters 

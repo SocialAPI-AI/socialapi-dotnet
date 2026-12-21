@@ -22,7 +22,7 @@ namespace SocialApi.Models
 #else
         public string Bio { get; set; }
 #endif
-        /// <summary>[always] SocialAPI brand ID this account belongs to</summary>
+        /// <summary>[always] SocialAPI.ai brand ID this account belongs to</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BrandId { get; set; }
