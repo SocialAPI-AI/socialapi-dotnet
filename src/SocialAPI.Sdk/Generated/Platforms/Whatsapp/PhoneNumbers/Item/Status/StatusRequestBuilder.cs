@@ -40,6 +40,7 @@ namespace SocialApi.Platforms.Whatsapp.PhoneNumbers.Item.Status
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 401 status code</exception>
+        /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 403 status code</exception>
         /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 404 status code</exception>
         /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 503 status code</exception>
         /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 4XX or 5XX status code</exception>
@@ -56,6 +57,7 @@ namespace SocialApi.Platforms.Whatsapp.PhoneNumbers.Item.Status
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "401", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
+                { "403", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "404", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "503", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "XXX", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },

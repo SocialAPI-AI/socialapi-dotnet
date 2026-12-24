@@ -39,6 +39,7 @@ namespace SocialApi.Inbox.Media.Item
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 403 status code</exception>
         /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 404 status code</exception>
         /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 410 status code</exception>
         /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 503 status code</exception>
@@ -55,6 +56,7 @@ namespace SocialApi.Inbox.Media.Item
             var requestInfo = ToGetRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
+                { "403", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "404", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "410", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "503", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
