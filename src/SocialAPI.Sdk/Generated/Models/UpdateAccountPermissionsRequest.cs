@@ -14,7 +14,7 @@ namespace SocialApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Permissions replaces the account&apos;s permissions. Required unless post_series_enabled is sent. Send null to give the account every permission, including ones added later. An empty list is rejected. Removing a permission immediately deletes the comments, messages, analytics and posts not published through SocialAPI.ai that it covers; posts published through SocialAPI.ai are kept. Valid values: posts.read, posts.write, comments.read, comments.write, messages.read, messages.write, reviews.read, reviews.write, analytics.read.</summary>
+        /// <summary>Permissions replaces the account&apos;s permissions. Required unless post_series_enabled or realtime_events_enabled is sent. Send null to give the account every permission, including ones added later. An empty list is rejected. Removing a permission immediately deletes the comments, messages, analytics and posts not published through SocialAPI.ai that it covers; posts published through SocialAPI.ai are kept. Valid values: posts.read, posts.write, comments.read, comments.write, messages.read, messages.write, reviews.read, reviews.write, analytics.read.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Permissions { get; set; }
@@ -24,6 +24,8 @@ namespace SocialApi.Models
 #endif
         /// <summary>PostSeriesEnabled turns daily post analytics history on or off for an X account. Off by default. X bills these post reads to your own X app. X accounts only.</summary>
         public bool? PostSeriesEnabled { get; set; }
+        /// <summary>RealtimeEventsEnabled turns real-time events on or off for an X account. Off by default. X bills your own X app $0.005 per reply, mention, quote or repost and $0.010 per direct message received. Turning it on needs the Bearer Token of that app saved in your X credentials. X accounts only.</summary>
+        public bool? RealtimeEventsEnabled { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::SocialApi.Models.UpdateAccountPermissionsRequest"/> and sets the default values.
         /// </summary>
@@ -51,6 +53,7 @@ namespace SocialApi.Models
             {
                 { "permissions", n => { Permissions = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "post_series_enabled", n => { PostSeriesEnabled = n.GetBoolValue(); } },
+                { "realtime_events_enabled", n => { RealtimeEventsEnabled = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -62,6 +65,7 @@ namespace SocialApi.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("permissions", Permissions);
             writer.WriteBoolValue("post_series_enabled", PostSeriesEnabled);
+            writer.WriteBoolValue("realtime_events_enabled", RealtimeEventsEnabled);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

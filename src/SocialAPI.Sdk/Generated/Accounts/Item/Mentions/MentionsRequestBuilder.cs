@@ -28,7 +28,7 @@ namespace SocialApi.Accounts.Item.Mentions
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public MentionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/mentions{?cursor*,limit*,since*}", pathParameters)
+        public MentionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/mentions{?cursor*,limit*,since*,since_id*}", pathParameters)
         {
         }
         /// <summary>
@@ -36,7 +36,7 @@ namespace SocialApi.Accounts.Item.Mentions
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public MentionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/mentions{?cursor*,limit*,since*}", rawUrl)
+        public MentionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/accounts/{account_id}/mentions{?cursor*,limit*,since*,since_id*}", rawUrl)
         {
         }
         /// <summary>
@@ -128,6 +128,16 @@ namespace SocialApi.Accounts.Item.Mentions
 #else
             [QueryParameter("since")]
             public string Since { get; set; }
+#endif
+            /// <summary>X only. Returns only mentions newer than this one. Takes a mention id (sapi_mnt_) or an X post id, and overrides since</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("since_id")]
+            public string? SinceId { get; set; }
+#nullable restore
+#else
+            [QueryParameter("since_id")]
+            public string SinceId { get; set; }
 #endif
         }
     }

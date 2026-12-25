@@ -40,6 +40,14 @@ namespace SocialApi.Models
 #else
         public List<string> EffectivePermissions { get; set; }
 #endif
+        /// <summary>ExtraPermissions is present on X accounts only: the extra permissions this account holds, out of bookmarks, followers, likes, lists, mutes and spaces. An empty list when it holds none. To add one, connect the account again and name it in extra_permissions.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? ExtraPermissions { get; set; }
+#nullable restore
+#else
+        public List<string> ExtraPermissions { get; set; }
+#endif
         /// <summary>[always]</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -116,6 +124,8 @@ namespace SocialApi.Models
 #else
         public string ProfilePictureUrl { get; set; }
 #endif
+        /// <summary>RealtimeEventsEnabled is present on X accounts only: whether replies, mentions, quotes, reposts and messages reach you as they happen. Off by default. X bills your own X app $0.005 per reply, mention, quote or repost and $0.010 per message received, so turn it on with PATCH /v1/accounts/{account_id} only if you accept that cost.</summary>
+        public bool? RealtimeEventsEnabled { get; set; }
         /// <summary>[optional] Human-readable reason; only set when Status == &quot;reconnect_required&quot;</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -169,6 +179,7 @@ namespace SocialApi.Models
                 { "brand_id", n => { BrandId = n.GetStringValue(); } },
                 { "connection_type", n => { ConnectionType = n.GetEnumValue<global::SocialApi.Models.ConnectionType>(); } },
                 { "effective_permissions", n => { EffectivePermissions = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "extra_permissions", n => { ExtraPermissions = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "login_id", n => { LoginId = n.GetStringValue(); } },
                 { "manager_invite", n => { ManagerInvite = n.GetObjectValue<global::SocialApi.Models.ManagerInvite>(global::SocialApi.Models.ManagerInvite.CreateFromDiscriminatorValue); } },
@@ -180,6 +191,7 @@ namespace SocialApi.Models
                 { "platform", n => { Platform = n.GetEnumValue<global::SocialApi.Models.Platform>(); } },
                 { "post_series_enabled", n => { PostSeriesEnabled = n.GetBoolValue(); } },
                 { "profile_picture_url", n => { ProfilePictureUrl = n.GetStringValue(); } },
+                { "realtime_events_enabled", n => { RealtimeEventsEnabled = n.GetBoolValue(); } },
                 { "reconnect_reason", n => { ReconnectReason = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetStringValue(); } },
                 { "username", n => { Username = n.GetStringValue(); } },
@@ -196,6 +208,7 @@ namespace SocialApi.Models
             writer.WriteStringValue("brand_id", BrandId);
             writer.WriteEnumValue<global::SocialApi.Models.ConnectionType>("connection_type", ConnectionType);
             writer.WriteCollectionOfPrimitiveValues<string>("effective_permissions", EffectivePermissions);
+            writer.WriteCollectionOfPrimitiveValues<string>("extra_permissions", ExtraPermissions);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("login_id", LoginId);
             writer.WriteObjectValue<global::SocialApi.Models.ManagerInvite>("manager_invite", ManagerInvite);
@@ -207,6 +220,7 @@ namespace SocialApi.Models
             writer.WriteEnumValue<global::SocialApi.Models.Platform>("platform", Platform);
             writer.WriteBoolValue("post_series_enabled", PostSeriesEnabled);
             writer.WriteStringValue("profile_picture_url", ProfilePictureUrl);
+            writer.WriteBoolValue("realtime_events_enabled", RealtimeEventsEnabled);
             writer.WriteStringValue("reconnect_reason", ReconnectReason);
             writer.WriteStringValue("status", Status);
             writer.WriteStringValue("username", Username);

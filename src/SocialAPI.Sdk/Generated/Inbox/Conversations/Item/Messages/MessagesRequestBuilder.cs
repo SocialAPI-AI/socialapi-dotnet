@@ -76,7 +76,7 @@ namespace SocialApi.Inbox.Conversations.Item.Messages
             return await RequestAdapter.SendAsync<global::SocialApi.Models.MessagesListResponse>(requestInfo, global::SocialApi.Models.MessagesListResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Sends an outgoing DM via the connected platform account and records it in the conversation.
+        /// Sends an outgoing DM via the connected platform account and records it in the conversation.On X, a message carries text, or one image, GIF or video with an optional caption. To write in a group chat, use its conversation ID.X encrypts one-to-one chats between accounts that have both set up X Chat, and more chats change over from 1 January 2027. New messages in them are not available through SocialAPI.ai, and sending to one fails with platform.twitter.chat_encrypted. Other X DMs keep working.
         /// </summary>
         /// <returns>A <see cref="global::SocialApi.Models.SendMessageResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -89,6 +89,7 @@ namespace SocialApi.Inbox.Conversations.Item.Messages
         /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 422 status code</exception>
         /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 429 status code</exception>
         /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 501 status code</exception>
+        /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 503 status code</exception>
         /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 4XX or 5XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -110,6 +111,7 @@ namespace SocialApi.Inbox.Conversations.Item.Messages
                 { "422", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "429", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "501", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
+                { "503", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "XXX", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::SocialApi.Models.SendMessageResponse>(requestInfo, global::SocialApi.Models.SendMessageResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
@@ -134,7 +136,7 @@ namespace SocialApi.Inbox.Conversations.Item.Messages
             return requestInfo;
         }
         /// <summary>
-        /// Sends an outgoing DM via the connected platform account and records it in the conversation.
+        /// Sends an outgoing DM via the connected platform account and records it in the conversation.On X, a message carries text, or one image, GIF or video with an optional caption. To write in a group chat, use its conversation ID.X encrypts one-to-one chats between accounts that have both set up X Chat, and more chats change over from 1 January 2027. New messages in them are not available through SocialAPI.ai, and sending to one fails with platform.twitter.chat_encrypted. Other X DMs keep working.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

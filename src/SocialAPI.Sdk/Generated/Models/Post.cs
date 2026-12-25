@@ -30,7 +30,7 @@ namespace SocialApi.Models
 #else
         public string Caption { get; set; }
 #endif
-        /// <summary>[platform: instagram, facebook, tiktok, linkedin] Zero on other platforms</summary>
+        /// <summary>[platform: instagram, facebook, tiktok, linkedin, twitter] Zero on other platforms</summary>
         public long? CommentsCount { get; set; }
         /// <summary>[always] Platform-native post/video/media ID</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -40,9 +40,9 @@ namespace SocialApi.Models
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>[platform: instagram, facebook, tiktok, linkedin] Zero on other platforms</summary>
+        /// <summary>[platform: instagram, facebook, tiktok, linkedin, twitter] Zero on other platforms</summary>
         public long? LikeCount { get; set; }
-        /// <summary>[platform: instagram, facebook, threads, tiktok, youtube] Empty on linkedin and google</summary>
+        /// <summary>[platform: instagram, facebook, threads, tiktok, youtube, twitter] Empty on linkedin and google</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? MediaType { get; set; }
@@ -50,7 +50,7 @@ namespace SocialApi.Models
 #else
         public string MediaType { get; set; }
 #endif
-        /// <summary>[platform: instagram, tiktok, youtube] Cover image or media URL; empty on facebook, threads, linkedin, google</summary>
+        /// <summary>[platform: instagram, tiktok, youtube, twitter] Cover image or media URL; empty on facebook, threads, linkedin, google</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? MediaUrl { get; set; }
@@ -66,7 +66,7 @@ namespace SocialApi.Models
 #else
         public global::SocialApi.Models.Post_metadata Metadata { get; set; }
 #endif
-        /// <summary>[platform: instagram, facebook, threads, tiktok, youtube, google, linkedin]</summary>
+        /// <summary>[platform: instagram, facebook, threads, tiktok, youtube, google, linkedin, twitter]</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Permalink { get; set; }
@@ -92,7 +92,7 @@ namespace SocialApi.Models
 #else
         public global::SocialApi.Models.PostSettings Settings { get; set; }
 #endif
-        /// <summary>[platform: facebook, linkedin] Zero on other platforms</summary>
+        /// <summary>[platform: facebook, linkedin, twitter] Zero on other platforms. On X this counts the reposts</summary>
         public long? SharesCount { get; set; }
         /// <summary>[always]</summary>
         public DateTimeOffset? Timestamp { get; set; }

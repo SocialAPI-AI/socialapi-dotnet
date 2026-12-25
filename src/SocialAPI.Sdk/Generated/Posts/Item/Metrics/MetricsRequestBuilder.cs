@@ -22,7 +22,7 @@ namespace SocialApi.Posts.Item.Metrics
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public MetricsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/posts/{post_id}/metrics", pathParameters)
+        public MetricsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/posts/{post_id}/metrics{?private_metrics*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,11 +30,11 @@ namespace SocialApi.Posts.Item.Metrics
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public MetricsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/posts/{post_id}/metrics", rawUrl)
+        public MetricsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/posts/{post_id}/metrics{?private_metrics*}", rawUrl)
         {
         }
         /// <summary>
-        /// Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI.ai post ID or a platform post ID.Instagram targets add views, reach and interactions, plus follows, profile visits and profile actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the platform does not report for a post is omitted. If an Instagram target returns none of them, reconnect the account to grant the insights permission.
+        /// Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI.ai post ID or a platform post ID.Instagram targets add views, reach and interactions, plus follows, profile visits and profile actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the platform does not report for a post is omitted. If an Instagram target returns none of them, reconnect the account to grant the insights permission.X targets add views and reposts, and video_views for a video. With private_metrics=true they also add profile_visits, interactions and link_clicks, plus total_watch_time_ms for a video. X gives these only for the connected account&apos;s own posts of the last 29 days and bills one more post read ($0.005) to your X app. If X refuses the read, the target has an error next to its other metrics.For X targets, X bills your X developer app $0.005 per post read, or $0.001 when the connected X account also owns that app, and can also bill $0.010 for the author (https://docs.x.com/x-api/getting-started/pricing). One call can read more than one post.
         /// </summary>
         /// <returns>A <see cref="global::SocialApi.Models.MetricsResponseWrapper"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -45,11 +45,11 @@ namespace SocialApi.Posts.Item.Metrics
         /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 4XX or 5XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::SocialApi.Models.MetricsResponseWrapper?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::SocialApi.Models.MetricsResponseWrapper?> GetAsync(Action<RequestConfiguration<global::SocialApi.Posts.Item.Metrics.MetricsRequestBuilder.MetricsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::SocialApi.Models.MetricsResponseWrapper> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::SocialApi.Models.MetricsResponseWrapper> GetAsync(Action<RequestConfiguration<global::SocialApi.Posts.Item.Metrics.MetricsRequestBuilder.MetricsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -63,17 +63,17 @@ namespace SocialApi.Posts.Item.Metrics
             return await RequestAdapter.SendAsync<global::SocialApi.Models.MetricsResponseWrapper>(requestInfo, global::SocialApi.Models.MetricsResponseWrapper.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI.ai post ID or a platform post ID.Instagram targets add views, reach and interactions, plus follows, profile visits and profile actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the platform does not report for a post is omitted. If an Instagram target returns none of them, reconnect the account to grant the insights permission.
+        /// Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI.ai post ID or a platform post ID.Instagram targets add views, reach and interactions, plus follows, profile visits and profile actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the platform does not report for a post is omitted. If an Instagram target returns none of them, reconnect the account to grant the insights permission.X targets add views and reposts, and video_views for a video. With private_metrics=true they also add profile_visits, interactions and link_clicks, plus total_watch_time_ms for a video. X gives these only for the connected account&apos;s own posts of the last 29 days and bills one more post read ($0.005) to your X app. If X refuses the read, the target has an error next to its other metrics.For X targets, X bills your X developer app $0.005 per post read, or $0.001 when the connected X account also owns that app, and can also bill $0.010 for the author (https://docs.x.com/x-api/getting-started/pricing). One call can read more than one post.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::SocialApi.Posts.Item.Metrics.MetricsRequestBuilder.MetricsRequestBuilderGetQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::SocialApi.Posts.Item.Metrics.MetricsRequestBuilder.MetricsRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
@@ -89,6 +89,16 @@ namespace SocialApi.Posts.Item.Metrics
         public global::SocialApi.Posts.Item.Metrics.MetricsRequestBuilder WithUrl(string rawUrl)
         {
             return new global::SocialApi.Posts.Item.Metrics.MetricsRequestBuilder(rawUrl, RequestAdapter);
+        }
+        /// <summary>
+        /// Fetches engagement metrics from platform APIs for a published post. Accepts the SocialAPI.ai post ID or a platform post ID.Instagram targets add views, reach and interactions, plus follows, profile visits and profile actions on feed posts, and watch time, skip rate and crossposted views on Reels. A metric the platform does not report for a post is omitted. If an Instagram target returns none of them, reconnect the account to grant the insights permission.X targets add views and reposts, and video_views for a video. With private_metrics=true they also add profile_visits, interactions and link_clicks, plus total_watch_time_ms for a video. X gives these only for the connected account&apos;s own posts of the last 29 days and bills one more post read ($0.005) to your X app. If X refuses the read, the target has an error next to its other metrics.For X targets, X bills your X developer app $0.005 per post read, or $0.001 when the connected X account also owns that app, and can also bill $0.010 for the author (https://docs.x.com/x-api/getting-started/pricing). One call can read more than one post.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class MetricsRequestBuilderGetQueryParameters 
+        {
+            /// <summary>X only, for posts of the last 29 days: also return the metrics X gives only to the author of the post. X bills one more post read ($0.005) to your X app. Default false.</summary>
+            [QueryParameter("private_metrics")]
+            public bool? PrivateMetrics { get; set; }
         }
     }
 }

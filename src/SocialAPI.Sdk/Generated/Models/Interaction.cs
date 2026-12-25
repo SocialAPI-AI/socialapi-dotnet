@@ -38,7 +38,7 @@ namespace SocialApi.Models
 #else
         public global::SocialApi.Models.Content Content { get; set; }
 #endif
-        /// <summary>[optional] SocialAPI.ai conversation ID; set on Facebook, Instagram, WhatsApp and Telegram DMs that belong to a conversation</summary>
+        /// <summary>[optional] SocialAPI.ai conversation ID; set on Facebook, Instagram, WhatsApp, Telegram and X DMs that belong to a conversation</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ConversationId { get; set; }
@@ -80,7 +80,7 @@ namespace SocialApi.Models
 #endif
         /// <summary>[always]</summary>
         public global::SocialApi.Models.Platform? Platform { get; set; }
-        /// <summary>[optional] Platform-native message id, byte-identical to the platform_id of the matching row from GET /v1/inbox/conversations/{conversation_id}/messages. Set on Instagram, Facebook and WhatsApp dm.received and dm.sent, on Telegram dm.received, and on Instagram and Facebook dm.postback, so a delivered event can be joined to a message from that endpoint: id is a SocialAPI.ai interaction id, which the messages endpoint does not return, so without this the two carry no field in common. Empty for dm.referral, which has no platform message id.</summary>
+        /// <summary>[optional] Platform-native message id, byte-identical to the platform_id of the matching row from GET /v1/inbox/conversations/{conversation_id}/messages. Set on Instagram, Facebook, WhatsApp and X dm.received and dm.sent, on Telegram dm.received, and on Instagram and Facebook dm.postback, so a delivered event can be joined to a message from that endpoint: id is a SocialAPI.ai interaction id, which the messages endpoint does not return, so without this the two carry no field in common. Empty for dm.referral, which has no platform message id.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PlatformId { get; set; }
@@ -106,7 +106,7 @@ namespace SocialApi.Models
 #endif
         /// <summary>[always]</summary>
         public DateTimeOffset? ReceivedAt { get; set; }
-        /// <summary>[platform: instagram, facebook, whatsapp] Non-nil for echo/sent DM events; nil for all other interaction types</summary>
+        /// <summary>[platform: instagram, facebook, whatsapp, twitter] The person or account a sent DM went to. Set on dm.sent events, absent on the other interactions</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::SocialApi.Models.Author? Recipient { get; set; }

@@ -76,7 +76,7 @@ namespace SocialApi.Models
 #else
         public List<global::SocialApi.Models.TargetRequest> Targets { get; set; }
 #endif
-        /// <summary>Text replaces the post body. Only for draft/scheduled/failed posts.</summary>
+        /// <summary>Text replaces the post body. On a published post it changes the live text where the platform allows it: Google Business Profile, Facebook Page posts and X.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Text { get; set; }

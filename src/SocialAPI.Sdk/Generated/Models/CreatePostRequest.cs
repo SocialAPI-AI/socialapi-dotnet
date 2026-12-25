@@ -14,7 +14,7 @@ namespace SocialApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>FirstComment is auto-posted as the first comment after publishing (Instagram, Facebook, YouTube). Ignored by every other platform, and by Facebook Page Stories.</summary>
+        /// <summary>FirstComment is auto-posted as the first comment after publishing (Instagram, Facebook, YouTube, X). Ignored by every other platform, and by Facebook Page Stories. On X it is a reply to the post, at most 280 characters, and X bills it to your X app as a second post.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? FirstComment { get; set; }

@@ -22,6 +22,14 @@ namespace SocialApi.Models
 #else
         public string BrandId { get; set; }
 #endif
+        /// <summary>ExtraPermissions are X permissions to request on top of permissions. Platform twitter only. They are requested only when you name them here, and a reconnect keeps the ones the account already holds. Valid values: bookmarks, lists, mutes, followers, likes, spaces.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? ExtraPermissions { get; set; }
+#nullable restore
+#else
+        public List<string> ExtraPermissions { get; set; }
+#endif
         /// <summary>Email address of a person to invite as a manager of the Google Business Profile once it is connected. Platform google only. The Google login that connects must be an owner of the profile. A refused invitation does not fail the connection: read the result in manager_invite.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -94,6 +102,7 @@ namespace SocialApi.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "brand_id", n => { BrandId = n.GetStringValue(); } },
+                { "extra_permissions", n => { ExtraPermissions = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "manager_email", n => { ManagerEmail = n.GetStringValue(); } },
                 { "metadata", n => { Metadata = n.GetObjectValue<global::SocialApi.Models.ConnectRequest_metadata>(global::SocialApi.Models.ConnectRequest_metadata.CreateFromDiscriminatorValue); } },
                 { "onboarding", n => { Onboarding = n.GetEnumValue<global::SocialApi.Models.WhatsAppOnboarding>(); } },
@@ -112,6 +121,7 @@ namespace SocialApi.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("brand_id", BrandId);
+            writer.WriteCollectionOfPrimitiveValues<string>("extra_permissions", ExtraPermissions);
             writer.WriteStringValue("manager_email", ManagerEmail);
             writer.WriteObjectValue<global::SocialApi.Models.ConnectRequest_metadata>("metadata", Metadata);
             writer.WriteEnumValue<global::SocialApi.Models.WhatsAppOnboarding>("onboarding", Onboarding);

@@ -14,7 +14,7 @@ namespace SocialApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Caption is text shown with this attachment instead of as a separate message.Supported on WhatsApp (not on audio) and Telegram; ignored on platforms whoseSend API has no caption, where an attachment is always a bare bubble.</summary>
+        /// <summary>Caption is text shown with this attachment instead of as a separate message.Supported on WhatsApp (not on audio), Telegram and X; ignored on platforms whoseSend API has no caption, where an attachment is always a bare bubble.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Caption { get; set; }

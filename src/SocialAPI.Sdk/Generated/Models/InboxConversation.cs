@@ -32,6 +32,8 @@ namespace SocialApi.Models
 #endif
         /// <summary>The created_at property</summary>
         public DateTimeOffset? CreatedAt { get; set; }
+        /// <summary>Encrypted is true for an X conversation that X encrypts: read and answer it in X. It is false for every other conversation.</summary>
+        public bool? Encrypted { get; set; }
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -148,6 +150,7 @@ namespace SocialApi.Models
                 { "account_id", n => { AccountId = n.GetStringValue(); } },
                 { "capabilities", n => { Capabilities = n.GetObjectValue<global::SocialApi.Models.ConversationCapabilities>(global::SocialApi.Models.ConversationCapabilities.CreateFromDiscriminatorValue); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
+                { "encrypted", n => { Encrypted = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "last_message", n => { LastMessage = n.GetStringValue(); } },
                 { "last_message_at", n => { LastMessageAt = n.GetDateTimeOffsetValue(); } },
@@ -174,6 +177,7 @@ namespace SocialApi.Models
             writer.WriteStringValue("account_id", AccountId);
             writer.WriteObjectValue<global::SocialApi.Models.ConversationCapabilities>("capabilities", Capabilities);
             writer.WriteDateTimeOffsetValue("created_at", CreatedAt);
+            writer.WriteBoolValue("encrypted", Encrypted);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("last_message", LastMessage);
             writer.WriteDateTimeOffsetValue("last_message_at", LastMessageAt);

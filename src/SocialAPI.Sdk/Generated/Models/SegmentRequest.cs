@@ -14,7 +14,7 @@ namespace SocialApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Media is the ordered, agnostic media list. Each item is a url, a media_id,or a platform_attachment_id; order and mixing are preserved. Supersedes media_ids.Currently ignored: X drops segment media, and Threads chaining is temporarily unavailable.</summary>
+        /// <summary>Media is the ordered, agnostic media list. Each item is a url, a media_id,or a platform_attachment_id; order and mixing are preserved. Supersedes media_ids.Each post of an X thread takes the same media as a single X post: up to 20 photos, or one GIF or video.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::SocialApi.Models.MediaInput>? Media { get; set; }

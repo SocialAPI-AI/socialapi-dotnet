@@ -9,6 +9,7 @@ using SocialApi.Platforms.Linkedin;
 using SocialApi.Platforms.Pinterest;
 using SocialApi.Platforms.Threads;
 using SocialApi.Platforms.Tiktok;
+using SocialApi.Platforms.Twitter;
 using SocialApi.Platforms.Whatsapp;
 using SocialApi.Platforms.Youtube;
 using System.Collections.Generic;
@@ -57,6 +58,11 @@ namespace SocialApi.Platforms
         public global::SocialApi.Platforms.Tiktok.TiktokRequestBuilder Tiktok
         {
             get => new global::SocialApi.Platforms.Tiktok.TiktokRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The twitter property</summary>
+        public global::SocialApi.Platforms.Twitter.TwitterRequestBuilder Twitter
+        {
+            get => new global::SocialApi.Platforms.Twitter.TwitterRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The whatsapp property</summary>
         public global::SocialApi.Platforms.Whatsapp.WhatsappRequestBuilder Whatsapp

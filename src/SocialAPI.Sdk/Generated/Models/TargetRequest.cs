@@ -30,7 +30,7 @@ namespace SocialApi.Models
 #else
         public string BoardId { get; set; }
 #endif
-        /// <summary>FirstComment overrides the post-level first comment for this target.</summary>
+        /// <summary>FirstComment overrides the post-level first comment for this target. On X it is a reply to the post, and X bills it to your X app as a second post.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? FirstComment { get; set; }

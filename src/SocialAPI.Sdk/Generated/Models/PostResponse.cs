@@ -56,6 +56,14 @@ namespace SocialApi.Models
         public long? RetryCount { get; set; }
         /// <summary>The scheduled_at property</summary>
         public DateTimeOffset? ScheduledAt { get; set; }
+        /// <summary>The posts that follow this one in its thread, in order. Absent when the post has no thread. Send the list back in segments to keep the thread as it is.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::SocialApi.Models.SegmentResponse>? Segments { get; set; }
+#nullable restore
+#else
+        public List<global::SocialApi.Models.SegmentResponse> Segments { get; set; }
+#endif
         /// <summary>The status property</summary>
         public global::SocialApi.Models.PostStatus? Status { get; set; }
         /// <summary>The targets property</summary>
@@ -126,6 +134,7 @@ namespace SocialApi.Models
                 { "queue_id", n => { QueueId = n.GetStringValue(); } },
                 { "retry_count", n => { RetryCount = n.GetLongValue(); } },
                 { "scheduled_at", n => { ScheduledAt = n.GetDateTimeOffsetValue(); } },
+                { "segments", n => { Segments = n.GetCollectionOfObjectValues<global::SocialApi.Models.SegmentResponse>(global::SocialApi.Models.SegmentResponse.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "status", n => { Status = n.GetEnumValue<global::SocialApi.Models.PostStatus>(); } },
                 { "targets", n => { Targets = n.GetCollectionOfObjectValues<global::SocialApi.Models.PostTargetResponse>(global::SocialApi.Models.PostTargetResponse.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "text", n => { Text = n.GetStringValue(); } },
@@ -150,6 +159,7 @@ namespace SocialApi.Models
             writer.WriteStringValue("queue_id", QueueId);
             writer.WriteLongValue("retry_count", RetryCount);
             writer.WriteDateTimeOffsetValue("scheduled_at", ScheduledAt);
+            writer.WriteCollectionOfObjectValues<global::SocialApi.Models.SegmentResponse>("segments", Segments);
             writer.WriteEnumValue<global::SocialApi.Models.PostStatus>("status", Status);
             writer.WriteCollectionOfObjectValues<global::SocialApi.Models.PostTargetResponse>("targets", Targets);
             writer.WriteStringValue("text", Text);

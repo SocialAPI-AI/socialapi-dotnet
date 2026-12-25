@@ -92,6 +92,10 @@ namespace SocialApi.Models
         #pragma warning disable CS1591
         MentionReceived,
         #pragma warning restore CS1591
+        [EnumMember(Value = "repost.received")]
+        #pragma warning disable CS1591
+        RepostReceived,
+        #pragma warning restore CS1591
         [EnumMember(Value = "account.connected")]
         #pragma warning disable CS1591
         AccountConnected,

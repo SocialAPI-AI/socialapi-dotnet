@@ -47,7 +47,7 @@ namespace SocialApi.Inbox.Comments.Item
         {
         }
         /// <summary>
-        /// Returns comments for a specific inbox post, including per-platform capability flags (can_reply, can_delete, can_hide, can_like, can_private_reply). Uses cursor-based pagination.
+        /// Returns comments for a specific inbox post, including per-platform capability flags (can_reply, can_delete, can_hide, can_like, can_private_reply). Uses cursor-based pagination.On X, can_reply is false on a comment that neither mentions nor quotes the account. X lets your app reply only to a post that does, or that the account wrote. Comments on an X post older than 7 days come from X&apos;s full archive, which your X developer app needs access to. Without that access you get only the comments of the last 7 days.
         /// </summary>
         /// <returns>A <see cref="global::SocialApi.Models.CommentsWithCapsListResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -76,7 +76,7 @@ namespace SocialApi.Inbox.Comments.Item
             return await RequestAdapter.SendAsync<global::SocialApi.Models.CommentsWithCapsListResponse>(requestInfo, global::SocialApi.Models.CommentsWithCapsListResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.On Facebook a reply can carry one image in attachment, with or without text.
+        /// Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.On Facebook and X a reply can carry one image in attachment, with or without text. X takes a JPEG, PNG, GIF or WebP image of at most 5 MB.
         /// </summary>
         /// <returns>A <see cref="global::SocialApi.Models.ReplyToCommentSuccessResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -84,6 +84,7 @@ namespace SocialApi.Inbox.Comments.Item
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 400 status code</exception>
         /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 401 status code</exception>
+        /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 403 status code</exception>
         /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 404 status code</exception>
         /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 429 status code</exception>
         /// <exception cref="global::SocialApi.Models.ErrorResponse">When receiving a 501 status code</exception>
@@ -103,6 +104,7 @@ namespace SocialApi.Inbox.Comments.Item
             {
                 { "400", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "401", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
+                { "403", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "404", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "429", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "501", global::SocialApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
@@ -111,7 +113,7 @@ namespace SocialApi.Inbox.Comments.Item
             return await RequestAdapter.SendAsync<global::SocialApi.Models.ReplyToCommentSuccessResponse>(requestInfo, global::SocialApi.Models.ReplyToCommentSuccessResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns comments for a specific inbox post, including per-platform capability flags (can_reply, can_delete, can_hide, can_like, can_private_reply). Uses cursor-based pagination.
+        /// Returns comments for a specific inbox post, including per-platform capability flags (can_reply, can_delete, can_hide, can_like, can_private_reply). Uses cursor-based pagination.On X, can_reply is false on a comment that neither mentions nor quotes the account. X lets your app reply only to a post that does, or that the account wrote. Comments on an X post older than 7 days come from X&apos;s full archive, which your X developer app needs access to. Without that access you get only the comments of the last 7 days.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -130,7 +132,7 @@ namespace SocialApi.Inbox.Comments.Item
             return requestInfo;
         }
         /// <summary>
-        /// Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.On Facebook a reply can carry one image in attachment, with or without text.
+        /// Posts a reply on the platform. If comment_id is provided, replies to that specific comment (threaded reply); otherwise replies to the post itself (top-level comment). Consumes 1 interaction credit.On Facebook and X a reply can carry one image in attachment, with or without text. X takes a JPEG, PNG, GIF or WebP image of at most 5 MB.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -161,7 +163,7 @@ namespace SocialApi.Inbox.Comments.Item
             return new global::SocialApi.Inbox.Comments.Item.WithPost_ItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns comments for a specific inbox post, including per-platform capability flags (can_reply, can_delete, can_hide, can_like, can_private_reply). Uses cursor-based pagination.
+        /// Returns comments for a specific inbox post, including per-platform capability flags (can_reply, can_delete, can_hide, can_like, can_private_reply). Uses cursor-based pagination.On X, can_reply is false on a comment that neither mentions nor quotes the account. X lets your app reply only to a post that does, or that the account wrote. Comments on an X post older than 7 days come from X&apos;s full archive, which your X developer app needs access to. Without that access you get only the comments of the last 7 days.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithPost_ItemRequestBuilderGetQueryParameters 

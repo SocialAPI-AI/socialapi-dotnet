@@ -26,7 +26,7 @@ namespace SocialApi.Models
         public bool? MarkSeen { get; set; }
         /// <summary>MaxAttachments is how many attachments one send can carry. Each is delivered as its own message.</summary>
         public long? MaxAttachments { get; set; }
-        /// <summary>The max_text_length property</summary>
+        /// <summary>MaxTextLength is 0 when the platform encrypts the conversation, so it cannot be answered here.</summary>
         public long? MaxTextLength { get; set; }
         /// <summary>ReactionEmojis lists the only emojis the platform accepts as a reaction. Null when any single emoji works.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

@@ -40,6 +40,8 @@ namespace SocialApi.Models
         public long? Interactions { get; set; }
         /// <summary>The likes property</summary>
         public long? Likes { get; set; }
+        /// <summary>Clicks on links in the post.</summary>
+        public long? LinkClicks { get; set; }
         /// <summary>Actions taken on the account&apos;s profile after visiting it from the post. website_clicks, calls, directions, emails and texts break it down.</summary>
         public long? ProfileActions { get; set; }
         /// <summary>Visits to the account&apos;s profile from the post.</summary>
@@ -58,6 +60,8 @@ namespace SocialApi.Models
         public long? Texts { get; set; }
         /// <summary>Total time all viewers spent watching the video, in milliseconds.</summary>
         public long? TotalWatchTimeMs { get; set; }
+        /// <summary>Views of the video in the post. X counts the views of every post that contains the video.</summary>
+        public long? VideoViews { get; set; }
         /// <summary>Times the post was shown or played.</summary>
         public long? Views { get; set; }
         /// <summary>Clicks on the profile&apos;s website link.</summary>
@@ -97,6 +101,7 @@ namespace SocialApi.Models
                 { "follows", n => { Follows = n.GetLongValue(); } },
                 { "interactions", n => { Interactions = n.GetLongValue(); } },
                 { "likes", n => { Likes = n.GetLongValue(); } },
+                { "link_clicks", n => { LinkClicks = n.GetLongValue(); } },
                 { "profile_actions", n => { ProfileActions = n.GetLongValue(); } },
                 { "profile_visits", n => { ProfileVisits = n.GetLongValue(); } },
                 { "reach", n => { Reach = n.GetLongValue(); } },
@@ -106,6 +111,7 @@ namespace SocialApi.Models
                 { "skip_rate", n => { SkipRate = n.GetDoubleValue(); } },
                 { "texts", n => { Texts = n.GetLongValue(); } },
                 { "total_watch_time_ms", n => { TotalWatchTimeMs = n.GetLongValue(); } },
+                { "video_views", n => { VideoViews = n.GetLongValue(); } },
                 { "views", n => { Views = n.GetLongValue(); } },
                 { "website_clicks", n => { WebsiteClicks = n.GetLongValue(); } },
             };
@@ -127,6 +133,7 @@ namespace SocialApi.Models
             writer.WriteLongValue("follows", Follows);
             writer.WriteLongValue("interactions", Interactions);
             writer.WriteLongValue("likes", Likes);
+            writer.WriteLongValue("link_clicks", LinkClicks);
             writer.WriteLongValue("profile_actions", ProfileActions);
             writer.WriteLongValue("profile_visits", ProfileVisits);
             writer.WriteLongValue("reach", Reach);
@@ -136,6 +143,7 @@ namespace SocialApi.Models
             writer.WriteDoubleValue("skip_rate", SkipRate);
             writer.WriteLongValue("texts", Texts);
             writer.WriteLongValue("total_watch_time_ms", TotalWatchTimeMs);
+            writer.WriteLongValue("video_views", VideoViews);
             writer.WriteLongValue("views", Views);
             writer.WriteLongValue("website_clicks", WebsiteClicks);
             writer.WriteAdditionalData(AdditionalData);
