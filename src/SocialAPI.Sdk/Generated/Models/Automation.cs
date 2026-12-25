@@ -44,7 +44,7 @@ namespace SocialApi.Models
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>Reach each person at most once. A run in which every action failed does not count</summary>
+        /// <summary>Reach each person at most once. A run in which nothing was sent and nothing is waiting does not count</summary>
         public bool? OncePerPerson { get; set; }
         /// <summary>Up to 100 platform post ids, each 1 to 100 characters, a comment must be on. Omitted means every post. Comment trigger only</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -54,8 +54,18 @@ namespace SocialApi.Models
 #else
         public List<string> PostIds { get; set; }
 #endif
+        /// <summary>Whether the account can send at its normal pace right now</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::SocialApi.Models.AutomationSending? Sending { get; set; }
+#nullable restore
+#else
+        public global::SocialApi.Models.AutomationSending Sending { get; set; }
+#endif
         /// <summary>Actions carried out successfully</summary>
         public long? SentCount { get; set; }
+        /// <summary>Actions not sent because of a limit or a change to the automation</summary>
+        public long? SkippedCount { get; set; }
         /// <summary>The status property</summary>
         public global::SocialApi.Models.AutomationStatus? Status { get; set; }
         /// <summary>Up to 10 Steps forming a graph. One must have the key &quot;start&quot;</summary>
@@ -70,6 +80,8 @@ namespace SocialApi.Models
         public global::SocialApi.Models.AutomationTrigger? Trigger { get; set; }
         /// <summary>The updated_at property</summary>
         public DateTimeOffset? UpdatedAt { get; set; }
+        /// <summary>Actions waiting right now. Each will be sent, fail or be skipped later</summary>
+        public long? WaitingCount { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::SocialApi.Models.Automation"/> and sets the default values.
         /// </summary>
@@ -103,11 +115,14 @@ namespace SocialApi.Models
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "once_per_person", n => { OncePerPerson = n.GetBoolValue(); } },
                 { "post_ids", n => { PostIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "sending", n => { Sending = n.GetObjectValue<global::SocialApi.Models.AutomationSending>(global::SocialApi.Models.AutomationSending.CreateFromDiscriminatorValue); } },
                 { "sent_count", n => { SentCount = n.GetLongValue(); } },
+                { "skipped_count", n => { SkippedCount = n.GetLongValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::SocialApi.Models.AutomationStatus>(); } },
                 { "steps", n => { Steps = n.GetCollectionOfObjectValues<global::SocialApi.Models.Step>(global::SocialApi.Models.Step.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "trigger", n => { Trigger = n.GetEnumValue<global::SocialApi.Models.AutomationTrigger>(); } },
                 { "updated_at", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
+                { "waiting_count", n => { WaitingCount = n.GetLongValue(); } },
             };
         }
         /// <summary>
@@ -125,11 +140,14 @@ namespace SocialApi.Models
             writer.WriteStringValue("name", Name);
             writer.WriteBoolValue("once_per_person", OncePerPerson);
             writer.WriteCollectionOfPrimitiveValues<string>("post_ids", PostIds);
+            writer.WriteObjectValue<global::SocialApi.Models.AutomationSending>("sending", Sending);
             writer.WriteLongValue("sent_count", SentCount);
+            writer.WriteLongValue("skipped_count", SkippedCount);
             writer.WriteEnumValue<global::SocialApi.Models.AutomationStatus>("status", Status);
             writer.WriteCollectionOfObjectValues<global::SocialApi.Models.Step>("steps", Steps);
             writer.WriteEnumValue<global::SocialApi.Models.AutomationTrigger>("trigger", Trigger);
             writer.WriteDateTimeOffsetValue("updated_at", UpdatedAt);
+            writer.WriteLongValue("waiting_count", WaitingCount);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

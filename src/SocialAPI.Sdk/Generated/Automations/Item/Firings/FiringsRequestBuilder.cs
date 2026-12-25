@@ -34,7 +34,7 @@ namespace SocialApi.Automations.Item.Firings
         {
         }
         /// <summary>
-        /// Lists the Automation&apos;s runs from the last 30 days, newest first, with the outcome of each action. A failed action carries the error code the same API call would have returned.
+        /// Lists the Automation&apos;s runs from the last 30 days, newest first, with the outcome of each action: sent, failed, waiting or skipped. A failed action carries the error code the same API call would have returned, a skipped one its skip_reason. A waiting action is sent later, and its entry then changes to sent, failed or skipped.
         /// </summary>
         /// <returns>A <see cref="global::SocialApi.Models.FiringListResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -65,7 +65,7 @@ namespace SocialApi.Automations.Item.Firings
             return await RequestAdapter.SendAsync<global::SocialApi.Models.FiringListResponse>(requestInfo, global::SocialApi.Models.FiringListResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists the Automation&apos;s runs from the last 30 days, newest first, with the outcome of each action. A failed action carries the error code the same API call would have returned.
+        /// Lists the Automation&apos;s runs from the last 30 days, newest first, with the outcome of each action: sent, failed, waiting or skipped. A failed action carries the error code the same API call would have returned, a skipped one its skip_reason. A waiting action is sent later, and its entry then changes to sent, failed or skipped.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -93,7 +93,7 @@ namespace SocialApi.Automations.Item.Firings
             return new global::SocialApi.Automations.Item.Firings.FiringsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists the Automation&apos;s runs from the last 30 days, newest first, with the outcome of each action. A failed action carries the error code the same API call would have returned.
+        /// Lists the Automation&apos;s runs from the last 30 days, newest first, with the outcome of each action: sent, failed, waiting or skipped. A failed action carries the error code the same API call would have returned, a skipped one its skip_reason. A waiting action is sent later, and its entry then changes to sent, failed or skipped.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class FiringsRequestBuilderGetQueryParameters 

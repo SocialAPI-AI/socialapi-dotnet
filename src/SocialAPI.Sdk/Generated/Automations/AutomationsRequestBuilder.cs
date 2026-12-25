@@ -47,7 +47,7 @@ namespace SocialApi.Automations
         {
         }
         /// <summary>
-        /// Lists your Automations, newest first. Filter to one account with account_id.
+        /// Lists your Automations, newest first, with their counts and the state of the account each one sends from. Filter to one account with account_id.
         /// </summary>
         /// <returns>A <see cref="global::SocialApi.Models.AutomationListResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -74,7 +74,7 @@ namespace SocialApi.Automations
             return await RequestAdapter.SendAsync<global::SocialApi.Models.AutomationListResponse>(requestInfo, global::SocialApi.Models.AutomationListResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates an Automation on an Instagram or Facebook account. When a comment or DM on the account matches its filters, its actions are carried out within seconds, with no code on your side. Each action costs what the same API call costs: reply_comment and send_dm cost 1 credit, private_reply and hide_comment are free. The first step&apos;s actions depend on the trigger: a comment trigger allows hide_comment, reply_comment and private_reply; a dm trigger allows send_dm. Steps after start run when the person taps one of your postback buttons, and may only send DMs. An account holds at most 50 Automations. Comments and messages sent by the account itself never trigger it; on Facebook that is the Page, so a Page admin commenting from their personal profile does trigger it. A dm Automation answers the same person at most 5 times an hour. Besides automations:write, a scoped key needs the scope each action&apos;s own API call needs: inbox:write for hide_comment, reply_comment and private_reply, dms:send for send_dm. Send follow_gate instead of steps to build a Follow gate: the commenter gets a private reply with a button, and a tap sends the link if they follow the account, otherwise a follow-first message with a button to try again. Instagram only.
+        /// Creates an Automation on an Instagram or Facebook account. When a comment or DM on the account matches its filters, its actions are carried out with no code on your side, usually within seconds. When many comments or messages arrive in a short time, public replies are spread out and those without room are skipped, while private replies and DMs wait until there is room. Give each reply_comment at least 5 different texts, because one text goes out only so often in a short time. Each action costs what the same API call costs: reply_comment and send_dm cost 1 credit, private_reply and hide_comment are free. The first step&apos;s actions depend on the trigger: a comment trigger allows hide_comment, reply_comment and private_reply; a dm trigger allows send_dm. Steps after start run when the person taps one of your postback buttons, and may only send DMs. An account holds at most 50 Automations. Comments and messages sent by the account itself never trigger it; on Facebook that is the Page, so a Page admin commenting from their personal profile does trigger it. A dm Automation answers the same person at most 5 times an hour. Besides automations:write, a scoped key needs the scope each action&apos;s own API call needs: inbox:write for hide_comment, reply_comment and private_reply, dms:send for send_dm. Send follow_gate instead of steps to build a Follow gate: the commenter gets a private reply with a button, and a tap sends the link if they follow the account, otherwise a follow-first message with a button to try again. Instagram only.
         /// </summary>
         /// <returns>A <see cref="global::SocialApi.Models.Automation"/></returns>
         /// <param name="body">The request body</param>
@@ -111,7 +111,7 @@ namespace SocialApi.Automations
             return await RequestAdapter.SendAsync<global::SocialApi.Models.Automation>(requestInfo, global::SocialApi.Models.Automation.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists your Automations, newest first. Filter to one account with account_id.
+        /// Lists your Automations, newest first, with their counts and the state of the account each one sends from. Filter to one account with account_id.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -130,7 +130,7 @@ namespace SocialApi.Automations
             return requestInfo;
         }
         /// <summary>
-        /// Creates an Automation on an Instagram or Facebook account. When a comment or DM on the account matches its filters, its actions are carried out within seconds, with no code on your side. Each action costs what the same API call costs: reply_comment and send_dm cost 1 credit, private_reply and hide_comment are free. The first step&apos;s actions depend on the trigger: a comment trigger allows hide_comment, reply_comment and private_reply; a dm trigger allows send_dm. Steps after start run when the person taps one of your postback buttons, and may only send DMs. An account holds at most 50 Automations. Comments and messages sent by the account itself never trigger it; on Facebook that is the Page, so a Page admin commenting from their personal profile does trigger it. A dm Automation answers the same person at most 5 times an hour. Besides automations:write, a scoped key needs the scope each action&apos;s own API call needs: inbox:write for hide_comment, reply_comment and private_reply, dms:send for send_dm. Send follow_gate instead of steps to build a Follow gate: the commenter gets a private reply with a button, and a tap sends the link if they follow the account, otherwise a follow-first message with a button to try again. Instagram only.
+        /// Creates an Automation on an Instagram or Facebook account. When a comment or DM on the account matches its filters, its actions are carried out with no code on your side, usually within seconds. When many comments or messages arrive in a short time, public replies are spread out and those without room are skipped, while private replies and DMs wait until there is room. Give each reply_comment at least 5 different texts, because one text goes out only so often in a short time. Each action costs what the same API call costs: reply_comment and send_dm cost 1 credit, private_reply and hide_comment are free. The first step&apos;s actions depend on the trigger: a comment trigger allows hide_comment, reply_comment and private_reply; a dm trigger allows send_dm. Steps after start run when the person taps one of your postback buttons, and may only send DMs. An account holds at most 50 Automations. Comments and messages sent by the account itself never trigger it; on Facebook that is the Page, so a Page admin commenting from their personal profile does trigger it. A dm Automation answers the same person at most 5 times an hour. Besides automations:write, a scoped key needs the scope each action&apos;s own API call needs: inbox:write for hide_comment, reply_comment and private_reply, dms:send for send_dm. Send follow_gate instead of steps to build a Follow gate: the commenter gets a private reply with a button, and a tap sends the link if they follow the account, otherwise a follow-first message with a button to try again. Instagram only.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -161,7 +161,7 @@ namespace SocialApi.Automations
             return new global::SocialApi.Automations.AutomationsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists your Automations, newest first. Filter to one account with account_id.
+        /// Lists your Automations, newest first, with their counts and the state of the account each one sends from. Filter to one account with account_id.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class AutomationsRequestBuilderGetQueryParameters 

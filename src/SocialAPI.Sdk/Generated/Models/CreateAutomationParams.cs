@@ -38,7 +38,7 @@ namespace SocialApi.Models
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>Reach each person at most once. A run in which every action failed does not count. Defaults to false</summary>
+        /// <summary>Reach each person at most once. A run in which nothing was sent and nothing is waiting does not count. Defaults to false</summary>
         public bool? OncePerPerson { get; set; }
         /// <summary>Up to 100 platform post ids, each 1 to 100 characters, a comment must be on. Omitted means every post. Comment trigger only</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

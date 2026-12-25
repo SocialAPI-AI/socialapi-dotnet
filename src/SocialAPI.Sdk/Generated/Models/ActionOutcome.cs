@@ -22,7 +22,7 @@ namespace SocialApi.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The error code the same API call would have returned</summary>
+        /// <summary>Only with failed. The error code the same API call would have returned</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ErrorCode { get; set; }
@@ -30,7 +30,9 @@ namespace SocialApi.Models
 #else
         public string ErrorCode { get; set; }
 #endif
-        /// <summary>The status property</summary>
+        /// <summary>Only with skipped. rate_limit: many comments arrived in a short time and there was no room for this public reply. repeated_text: every text of the public reply was used too often in a short time, so add more texts. already_replied: another automation already replied to this comment in public. account_held: the platform had stopped sending from the account. expired: a private reply or DM could not be sent in the time it may wait. automation_changed: the automation was paused, or the step or action removed, while it waited</summary>
+        public global::SocialApi.Models.ActionSkipReason? SkipReason { get; set; }
+        /// <summary>sent: carried out. failed: refused with an error, see error_code. waiting: will be sent later, then changes to sent, failed or skipped. A public reply waits up to 15 minutes, a private reply up to 24 hours, a DM up to 23. skipped: will not be sent, because of a limit or a change to the automation, see skip_reason</summary>
         public global::SocialApi.Models.ActionOutcomeStatus? Status { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::SocialApi.Models.ActionOutcome"/> and sets the default values.
@@ -59,6 +61,7 @@ namespace SocialApi.Models
             {
                 { "action", n => { Action = n.GetStringValue(); } },
                 { "error_code", n => { ErrorCode = n.GetStringValue(); } },
+                { "skip_reason", n => { SkipReason = n.GetEnumValue<global::SocialApi.Models.ActionSkipReason>(); } },
                 { "status", n => { Status = n.GetEnumValue<global::SocialApi.Models.ActionOutcomeStatus>(); } },
             };
         }
@@ -71,6 +74,7 @@ namespace SocialApi.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("action", Action);
             writer.WriteStringValue("error_code", ErrorCode);
+            writer.WriteEnumValue<global::SocialApi.Models.ActionSkipReason>("skip_reason", SkipReason);
             writer.WriteEnumValue<global::SocialApi.Models.ActionOutcomeStatus>("status", Status);
             writer.WriteAdditionalData(AdditionalData);
         }

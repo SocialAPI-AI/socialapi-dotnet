@@ -16,5 +16,13 @@ namespace SocialApi.Models
         #pragma warning disable CS1591
         Failed,
         #pragma warning restore CS1591
+        [EnumMember(Value = "waiting")]
+        #pragma warning disable CS1591
+        Waiting,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "skipped")]
+        #pragma warning disable CS1591
+        Skipped,
+        #pragma warning restore CS1591
     }
 }

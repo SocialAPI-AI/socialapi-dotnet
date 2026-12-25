@@ -40,7 +40,7 @@ namespace SocialApi.Automations.Item
         {
         }
         /// <summary>
-        /// Deletes an Automation and its run history. Buttons it already sent stop doing anything.
+        /// Deletes an Automation and its run history. Actions that are waiting are not sent, and buttons it already sent stop doing anything.
         /// </summary>
         /// <returns>A <see cref="global::SocialApi.Models.SuccessResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -69,7 +69,7 @@ namespace SocialApi.Automations.Item
             return await RequestAdapter.SendAsync<global::SocialApi.Models.SuccessResponse>(requestInfo, global::SocialApi.Models.SuccessResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns one Automation with its fired, sent and failed counts.
+        /// Returns one Automation with its counts of runs and of actions sent, failed, skipped and waiting. sending says whether its account can send at its normal pace right now.
         /// </summary>
         /// <returns>A <see cref="global::SocialApi.Models.Automation"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -98,7 +98,7 @@ namespace SocialApi.Automations.Item
             return await RequestAdapter.SendAsync<global::SocialApi.Models.Automation>(requestInfo, global::SocialApi.Models.Automation.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Updates the fields you send and keeps the rest. Set status to paused to stop the Automation and to active to resume it. steps replaces the whole list. Changed steps or post_ids must meet the same rules as creation. Renaming or pausing needs only automations:write; resuming, or changing steps, post_ids or once_per_person, also needs each action&apos;s own scope.
+        /// Updates the fields you send and keeps the rest. Set status to paused to stop the Automation and to active to resume it. Pausing skips the actions that are waiting, and removing a step or an action skips the ones waiting for it. steps replaces the whole list. Changed steps or post_ids must meet the same rules as creation. Renaming or pausing needs only automations:write; resuming, or changing steps, post_ids or once_per_person, also needs each action&apos;s own scope.
         /// </summary>
         /// <returns>A <see cref="global::SocialApi.Models.Automation"/></returns>
         /// <param name="body">The request body</param>
@@ -131,7 +131,7 @@ namespace SocialApi.Automations.Item
             return await RequestAdapter.SendAsync<global::SocialApi.Models.Automation>(requestInfo, global::SocialApi.Models.Automation.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deletes an Automation and its run history. Buttons it already sent stop doing anything.
+        /// Deletes an Automation and its run history. Actions that are waiting are not sent, and buttons it already sent stop doing anything.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -150,7 +150,7 @@ namespace SocialApi.Automations.Item
             return requestInfo;
         }
         /// <summary>
-        /// Returns one Automation with its fired, sent and failed counts.
+        /// Returns one Automation with its counts of runs and of actions sent, failed, skipped and waiting. sending says whether its account can send at its normal pace right now.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -169,7 +169,7 @@ namespace SocialApi.Automations.Item
             return requestInfo;
         }
         /// <summary>
-        /// Updates the fields you send and keeps the rest. Set status to paused to stop the Automation and to active to resume it. steps replaces the whole list. Changed steps or post_ids must meet the same rules as creation. Renaming or pausing needs only automations:write; resuming, or changing steps, post_ids or once_per_person, also needs each action&apos;s own scope.
+        /// Updates the fields you send and keeps the rest. Set status to paused to stop the Automation and to active to resume it. Pausing skips the actions that are waiting, and removing a step or an action skips the ones waiting for it. steps replaces the whole list. Changed steps or post_ids must meet the same rules as creation. Renaming or pausing needs only automations:write; resuming, or changing steps, post_ids or once_per_person, also needs each action&apos;s own scope.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
